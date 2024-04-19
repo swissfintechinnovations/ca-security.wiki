@@ -4,7 +4,6 @@ Many different extensions to OAuth 2.0 have been developed so far. With regard t
 
 [RFC 9396: OAuth 2.0 Rich Authorization Requests](https://datatracker.ietf.org/doc/html/rfc9396) 
 
-[This is a comment that will be hidden.]: # 
 [Grant Management for OAuth 2.0 (Draft)](https://openid.bitbucket.io/fapi/oauth-v2-grant-management.html) 
 
 These standards are already in use in various countries, including England, Australia, Japan and South America.
@@ -19,6 +18,8 @@ The standard for Rich Authorization Requests (RAR) was developed based on this c
 ## Grant Management
 
 Todo, @Michael Schläpfer 
+
+[This is a comment that will be hidden.]: # 
 
 [## Beispiel OAuth2.0 RAR für SFTI API
 Um die Umsetzung für die SFTI APIs zu evaluieren, möchten wir beginnen einen Use-Case der Card API beispielhaft zu modellieren. Darauf aufbauend kann eine für SFTI passende Lösung entwickelt werden.
