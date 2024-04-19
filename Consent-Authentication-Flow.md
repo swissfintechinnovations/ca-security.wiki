@@ -19,21 +19,19 @@ The standard for Rich Authorization Requests (RAR) was developed based on this c
 
 Todo, @Michael Schläpfer 
 
-[This is a comment that will be hidden.]: # 
-
 [## Beispiel OAuth2.0 RAR für SFTI API]: # 
-Um die Umsetzung für die SFTI APIs zu evaluieren, möchten wir beginnen einen Use-Case der Card API beispielhaft zu modellieren. Darauf aufbauend kann eine für SFTI passende Lösung entwickelt werden.
+[Um die Umsetzung für die SFTI APIs zu evaluieren, möchten wir beginnen einen Use-Case der Card API beispielhaft zu modellieren. Darauf aufbauend kann eine für SFTI passende Lösung entwickelt werden.]: #
 
-### Ausgangslage  
+[### Ausgangslage]: #
 
-Ein Unternehmen macht einen Vertrag mit einer Bank, und verteilt daraufhin entsprechende Kredit Karten an ihre Mitarbeiter. Das Unternehmen ist der rechtliche Partner der Bank für die Karten und haftet dafür. Die Karten jeweils sind aber auf die Mitarbeiter ausgestellt und werden auch von diesen benutzt.
+[Ein Unternehmen macht einen Vertrag mit einer Bank, und verteilt daraufhin entsprechende Kredit Karten an ihre Mitarbeiter. Das Unternehmen ist der rechtliche Partner der Bank für die Karten und haftet dafür. Die Karten jeweils sind aber auf die Mitarbeiter ausgestellt und werden auch von diesen benutzt.]: #
 
-### Szenario
+[### Szenario]: #
 
-Einerseits möchte das Unternehmen eine Übersicht über alle ihre Transaktionen haben. Dies Funktinoiert über eine Abfrage der Karte sowie deren Vertragspartner (=Unternehmen). Es können alle Transaktionen von allen Karten des Unternehmens zurück geschickt werden.
+[Einerseits möchte das Unternehmen eine Übersicht über alle ihre Transaktionen haben. Dies Funktinoiert über eine Abfrage der Karte sowie deren Vertragspartner (=Unternehmen). Es können alle Transaktionen von allen Karten des Unternehmens zurück geschickt werden.]: #
 
-Möchte jedoch ein Mitarbeiter die Tranaktionen abfragen, dürfen nicht alle Tranaktionen des Unternehmens zurückgesendet werden, obwohl der gleiche Workflow genutzt wird (da selber Use Case). Hier kommt nun das OAuth 2.0 Rich Authorization Requests zum Zug: Hier können feingranular nur bestimmte Bereiche authorisiert und damit entsprechende Daten freigegeben werden. So werden durch die Authorisierung quasi alle Transaktionen ausgefiltert auf die der MItarbeiter keinen Zugriff hat und bekommt damit am Ende exakt seine Transaktionen aufgelistet.
+[Möchte jedoch ein Mitarbeiter die Tranaktionen abfragen, dürfen nicht alle Tranaktionen des Unternehmens zurückgesendet werden, obwohl der gleiche Workflow genutzt wird (da selber Use Case). Hier kommt nun das OAuth 2.0 Rich Authorization Requests zum Zug: Hier können feingranular nur bestimmte Bereiche authorisiert und damit entsprechende Daten freigegeben werden. So werden durch die Authorisierung quasi alle Transaktionen ausgefiltert auf die der MItarbeiter keinen Zugriff hat und bekommt damit am Ende exakt seine Transaktionen aufgelistet.]: #
 
-Detailliert wird der Workflow auf folgendem Flussdiagramm abgebildet:
+[Detailliert wird der Workflow auf folgendem Flussdiagramm abgebildet:]: #
 
-![](https://github.com/CommonAPI-Admin/ca-consent/blob/1427359329c3e87b109c27ddc57b0a8daf30cb38/Consent_Img03.jpg)]: # 
+![](https://github.com/CommonAPI-Admin/ca-consent/blob/1427359329c3e87b109c27ddc57b0a8daf30cb38/Consent_Img03.jpg)
