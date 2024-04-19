@@ -19,7 +19,10 @@ The standard for Rich Authorization Requests (RAR) was developed based on this c
 
 Todo, @Michael Schläpfer 
 
-[## Beispiel OAuth2.0 RAR für SFTI API]: # 
+## Example OAuth2.0 RAR for SFTI API
+
+Todo, @all
+
 [Um die Umsetzung für die SFTI APIs zu evaluieren, möchten wir beginnen einen Use-Case der Card API beispielhaft zu modellieren. Darauf aufbauend kann eine für SFTI passende Lösung entwickelt werden.]: #
 
 [### Ausgangslage]: #
@@ -28,10 +31,10 @@ Todo, @Michael Schläpfer
 
 [### Szenario]: #
 
-[Einerseits möchte das Unternehmen eine Übersicht über alle ihre Transaktionen haben. Dies Funktinoiert über eine Abfrage der Karte sowie deren Vertragspartner (=Unternehmen). Es können alle Transaktionen von allen Karten des Unternehmens zurück geschickt werden.]: #
+[Einerseits möchte das Unternehmen eine Übersicht über alle ihre Transaktionen haben. Dies funktioniert über eine Abfrage der Karte sowie deren Vertragspartner (=Unternehmen). Es können alle Transaktionen von allen Karten des Unternehmens zurück geschickt werden.]: #
 
-[Möchte jedoch ein Mitarbeiter die Tranaktionen abfragen, dürfen nicht alle Tranaktionen des Unternehmens zurückgesendet werden, obwohl der gleiche Workflow genutzt wird (da selber Use Case). Hier kommt nun das OAuth 2.0 Rich Authorization Requests zum Zug: Hier können feingranular nur bestimmte Bereiche authorisiert und damit entsprechende Daten freigegeben werden. So werden durch die Authorisierung quasi alle Transaktionen ausgefiltert auf die der MItarbeiter keinen Zugriff hat und bekommt damit am Ende exakt seine Transaktionen aufgelistet.]: #
+[Möchte jedoch ein Mitarbeiter die Transaktionen abfragen, dürfen nicht alle Transaktionen des Unternehmens zurückgesendet werden, obwohl der gleiche Workflow genutzt wird (da selber Use Case). Hier kommt nun das OAuth 2.0 Rich Authorization Requests zum Zug: Hier können feingranular nur bestimmte Bereiche autorisiert und damit entsprechende Daten freigegeben werden. So werden durch die Autorisierung quasi alle Transaktionen ausgefiltert auf die der Mitarbeiter keinen Zugriff hat und bekommt damit am Ende exakt seine Transaktionen aufgelistet.]: #
 
 [Detailliert wird der Workflow auf folgendem Flussdiagramm abgebildet:]: #
 
-[Link auf https://github.com/CommonAPI-Admin/ca-consent/blob/1427359329c3e87b109c27ddc57b0a8daf30cb38/Consent_Img03.jpg]: #
+[Link auf https://github.com/CommonAPI-Admin/ca-consent/blob/1427359329c3e87b109c27ddc57b0a8daf30cb38/Consent_Img03.jpg in Markdown-Syntax]: #
