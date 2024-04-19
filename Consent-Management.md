@@ -1,3 +1,7 @@
+Basically, consent management is the explicit expression of the customer's will that something may be carried out. In a sense, consent is an authorization (in which the intentions and consequences are made explicitly clear to the customer). In OpenBanking, where TPPs are in place in addition to FIs, a basic consent is the question to which extent a TPP may access customer data at the FI: Who, wants access to what (to which service / to whoms data) for how long? How to revoke given consent?
+
+In sensitive use cases such as payment initiation, we can speak of an additional consent, i.e., authorization in that the customer explicitly releases the specific payments.
+
 # Overview
 Differently to the EU, in Switzerland does not exist a central registration authority that is technically provide key material for secure encrypted communication between TPPs and FIs. Hence, commercial intermediaries or the FIs themselves must provide this role themselves. It is therefore crucial to clearly define corresponding standards that streamline the individual implementation.
 
