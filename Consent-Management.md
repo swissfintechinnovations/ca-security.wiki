@@ -19,5 +19,29 @@ For larger use cases, certificates should be managed and provided by a central r
 --> Description and depiction according to previous documentation on FAPI
 --> Specifics regarding b.Link Consent Management 3.0 as an implementation for this pattern
 
+## Generic Workflow
+
+![](https://github.com/CommonAPI-Admin/ca-consent/blob/615fc559d7d97693e674e89a9b164b45a8c5fa12/Consent_Img01.jpg)
+
+## Approaches
+
+###OAuth / FAPI
+With FAPI, the consent flow can be handled via the integral authorization flow. This means that the customer agrees to a well-defined scope (intention, consequences) and confirms this via the strong customer authentication mechanisms. Important is that the FI and/or TPP explicitly express the scope of the consent.
+
+Initially, a pure OAuth 2.0 authorization code flow is used for the basic consent, i.e., the user allows the TPP to handle the user’s data at the FI within a specific scope (read, write, …). For the more fine-grained authorization of more critical transactions, e.g., payment initiation, FAPI’s concept of pushed authorization requests (PAR) is used to let the user directly authorize specific requests. 
+
+Initial consent flow and transaction authorization flow with FAPI:
+
+![](https://github.com/CommonAPI-Admin/ca-consent/blob/615fc559d7d97693e674e89a9b164b45a8c5fa12/Consent_Img02.jpg)
+
+1. Strong customer authentication on the portal of a TPP.
+1. The customer wants to connect his FI with the TPP and initiates the link.
+1. The TPP authenticates itself to the FI (AS) via MTLS or HoK (private_key_jwt) and triggers a pushed authorisation request (PAR).
+1. The customer follows the link from the TPP (PAR) and is authenticated by the FI (AS) (front channel).
+1. The FI asks the customer if he wants to couple his account to TPP.
+1. The customer gives permission to the TPP and the FI provides the customer with an authorisation code (front channel).
+1. The customer handles the code to the TPP and the TPP exchange this code at the FI (AS) to tokens (back channel) for later use.
+1. The TPP manages the tokens for later data queries to the FI. The linked FI is displayed in the portal. 
+
 # Resources
 --> Links to RFCs and documentations
