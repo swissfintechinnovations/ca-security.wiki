@@ -21,7 +21,7 @@ Todo, @Michael Schläpfer
 
 [This is a comment that will be hidden.]: # 
 
-[## Beispiel OAuth2.0 RAR für SFTI API
+[ ## Beispiel OAuth2.0 RAR für SFTI API]: # 
 Um die Umsetzung für die SFTI APIs zu evaluieren, möchten wir beginnen einen Use-Case der Card API beispielhaft zu modellieren. Darauf aufbauend kann eine für SFTI passende Lösung entwickelt werden.
 
 ### Ausgangslage  
