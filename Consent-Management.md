@@ -23,7 +23,7 @@ For larger use cases, certificates should be managed and provided by a central r
 
 ![](https://github.com/CommonAPI-Admin/ca-consent/blob/615fc559d7d97693e674e89a9b164b45a8c5fa12/Consent_Img01.jpg)
 
-# Approaches
+# Approach in Detail
 
 ##OAuth / FAPI
 With FAPI, the consent flow can be handled via the integral authorization flow. This means that the customer agrees to a well-defined scope (intention, consequences) and confirms this via the strong customer authentication mechanisms. Important is that the FI and/or TPP explicitly express the scope of the consent.
