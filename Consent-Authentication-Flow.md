@@ -4,6 +4,7 @@ Many different extensions to OAuth 2.0 have been developed so far. With regard t
 
 [RFC 9396: OAuth 2.0 Rich Authorization Requests](https://datatracker.ietf.org/doc/html/rfc9396) 
 
+[This is a comment that will be hidden.]: # 
 [Grant Management for OAuth 2.0 (Draft)](https://openid.bitbucket.io/fapi/oauth-v2-grant-management.html) 
 
 These standards are already in use in various countries, including England, Australia, Japan and South America.
