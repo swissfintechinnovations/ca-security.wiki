@@ -1,19 +1,19 @@
-OAuth2.0 ist ein weitverbreiteter Standard, welcher verschiedene Möglichkeiten (i.e. Flows) für Authorization standardisiert. Da im Finanzsektor höhere Sicherheitsanforderungen sowie feingranularere Kontrolle über Daten benötigt wird, welches nicht von OAuth abgedeckt werden kann, hat sich die FAPI (Financial-grade API) Arbeitsgruppe gegründet. Sie hat eben das Ziel die Anforderungen in einem Standard basierend auf OAuth zu entwickeln.
+OAuth2.0 is a widely used standard that standardizes various options (i.e. flows) for authorization. As the financial sector requires higher security requirements and more granular control over data, which cannot be covered by OAuth, the FAPI (Financial-grade API) working group was founded. Its aim is to develop the requirements in a standard based on OAuth.
 
-So sind bisher viele verschiedene Erweiterungen von OAuth 2.0 erarbeitet worden. In Bezug auf das Management von Zustimmungen, hat die FAPI Arbeitsgruppe folgende Dokumente entwickelt:
+Many different extensions to OAuth 2.0 have been developed so far. With regard to the management of consents, the FAPI working group has developed the following documents:
 
 [RFC 9396: OAuth 2.0 Rich Authorization Requests](https://datatracker.ietf.org/doc/html/rfc9396) 
 
 [Grant Management for OAuth 2.0 (Draft)](https://openid.bitbucket.io/fapi/oauth-v2-grant-management.html) 
 
-Diese Standards sind schon in verschiedenen Ländern, unter anderem in England, Australien, Japan und in Südamerika, im Einsatz.
+These standards are already in use in various countries, including England, Australia, Japan and South America.
 
-Für den Schweizer Markt sollten keine neuen Standards diesbezüglich entwickelt, sondern auf jene der OpenID Foundation zurückgegriffen werden. Im folgenden werden zuerst die wesentlichen Unterschiede der Erweiterungen aufgezeigt. Anschliessend folgen Use Cases, welche die Funktionsweise der Umsetzung mittels FAPI veranschaulichen sollen, bevor konkrete Handlungsmassnahmen für die Weiterbearbeitung dieses Themas in den betroffenen APIs der Common API Arbeitsgruppe erläutert werden.
+For the Swiss market, no new standards should be developed in this regard, but rather those of the OpenID Foundation should be used. The main differences between the extensions are outlined below. This is followed by use cases that illustrate how implementation using FAPI works, before concrete measures for further work on this topic in the relevant APIs of the Common API working group are explained.
 
 ## Rich Authorization Requests
-Ein wesentliches Problem von OAuth 2.0 ist, dass das Erteilen von Berechtigungen nur sehr grob erfolgen kann. Hierfür wird der scope Parameter verwendet, mittels welchem z.B. festgelegt werden kann, dass ein Drittapplikation auf das Benutzerprofil des Benutzers zugreifen darf, der die Berechtigung dazu erteilt hat. In Bezug auf APIs also, dass ein bestimmter API-Endpunkt aufgerufen werden kann. Sobald aber eine feingranularere Kontrolle erfolgen soll, z.B. eine Einschränkung der des Zugriffs der Drittapplikation auf ausschliesslich Kreditkartentransaktionen einer bestimmten Kreditkarte (bei mehreren verfügbaren) kann dies mit OAuth 2.0 alleine nicht eingeschränkt werden.
+A major problem with OAuth 2.0 is that authorizations can only be granted very roughly. The scope parameter is used for this, which can be used, for example, to specify that a third-party application may access the user profile of the user who has granted the authorization. In relation to APIs, this means that a specific API endpoint can be called. However, as soon as more fine-grained control is required, e.g. restricting the third-party application's access to only credit card transactions for a specific credit card (if several are available), this cannot be restricted with OAuth 2.0 alone.
 
-Aus dieser Überlegung heraus wurde der Standard für Rich Authorization Requests (RAR) entwickelt. Dieser definiert einen zusätzlichen Request Parameter authorization_details mittels welchem erweitere Informationen zur Autorisierung übermittelt und vom Autorisierungsserver entsprechend signiert werden. Mittels diesen Informationen kann der Ressource Server dann eine entsprechend feingranulare Autorisierung vornehmen.
+The standard for Rich Authorization Requests (RAR) was developed based on this consideration. This defines an additional request parameter authorization_details by means of which extended information on authorization is transmitted and signed accordingly by the authorization server. The resource server can then use this information to perform a correspondingly fine-grained authorization.
 
 ## Grant Management
 
