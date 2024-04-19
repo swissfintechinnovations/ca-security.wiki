@@ -8,11 +8,11 @@ The Common API specifications focusses on the respective business logic. In orde
 * Consent Management
 * Strong Customer Authentication (SCA)
 
-<img width="1056" alt="Bildschirmfoto 2024-04-12 um 06 56 24" src="https://github.com/Fort-IT/ca-security/assets/49768081/5dff5dc6-b2f4-41a9-8e66-a229542f03f7"> <span style="color:red">**<= Link verweist auf Fort IT Repo => File von dort in dieses Repo kopieren**</span>
+<img width="1056" alt="Bildschirmfoto 2024-04-12 um 06 56 24" src="https://github.com/Fort-IT/ca-security/assets/49768081/5dff5dc6-b2f4-41a9-8e66-a229542f03f7"> **<= Link verweist auf Fort IT Repo => File von dort in dieses Repo kopieren**
 
 The OpenID Foundation's FAPI Working Group already covers the baseline for secure implementations in the context of FIs. It consists of well-established standards and recommendations. Secure implementation of Common API use cases builds upon the FAPI 2.0 security profile. Swiss market-related specifics are covered in the FAPI 2.0 Swiss Profile. The following figure gives an overview.
 
-<img width="482" alt="Bildschirmfoto 2024-04-12 um 06 59 32" src="https://github.com/Fort-IT/ca-security/assets/49768081/a87f8eef-4b7e-4ed6-8915-65632a7c760f"> <span style="color:red">**<= Link verweist auf Fort IT Repo => File von dort in dieses Repo kopieren**</span>
+<img width="482" alt="Bildschirmfoto 2024-04-12 um 06 59 32" src="https://github.com/Fort-IT/ca-security/assets/49768081/a87f8eef-4b7e-4ed6-8915-65632a7c760f"> **<= Link verweist auf Fort IT Repo => File von dort in dieses Repo kopieren**
 
 Please use the menu to the right to navigate through the available content.
 
