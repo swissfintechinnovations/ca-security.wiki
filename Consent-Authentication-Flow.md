@@ -34,4 +34,4 @@ Todo, @Michael Schläpfer
 
 [Detailliert wird der Workflow auf folgendem Flussdiagramm abgebildet:]: #
 
-[![](https://github.com/CommonAPI-Admin/ca-consent/blob/1427359329c3e87b109c27ddc57b0a8daf30cb38/Consent_Img03.jpg)]: #
+[ ![](https://github.com/CommonAPI-Admin/ca-consent/blob/1427359329c3e87b109c27ddc57b0a8daf30cb38/Consent_Img03.jpg)]: #
