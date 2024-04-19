@@ -19,7 +19,7 @@ The standard for Rich Authorization Requests (RAR) was developed based on this c
 
 Todo, @Michael Schläpfer 
 
-## Beispiel OAuth2.0 RAR für SFTI API
+[## Beispiel OAuth2.0 RAR für SFTI API
 Um die Umsetzung für die SFTI APIs zu evaluieren, möchten wir beginnen einen Use-Case der Card API beispielhaft zu modellieren. Darauf aufbauend kann eine für SFTI passende Lösung entwickelt werden.
 
 ### Ausgangslage  
@@ -34,4 +34,4 @@ Möchte jedoch ein Mitarbeiter die Tranaktionen abfragen, dürfen nicht alle Tra
 
 Detailliert wird der Workflow auf folgendem Flussdiagramm abgebildet:
 
-![](https://github.com/CommonAPI-Admin/ca-consent/blob/1427359329c3e87b109c27ddc57b0a8daf30cb38/Consent_Img03.jpg)
+![](https://github.com/CommonAPI-Admin/ca-consent/blob/1427359329c3e87b109c27ddc57b0a8daf30cb38/Consent_Img03.jpg)]: # 
