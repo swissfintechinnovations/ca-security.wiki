@@ -19,8 +19,8 @@ Independent of the chosen pattern. The FI has to provide an authorization with t
 * Proof Key for Code Exchange (PKCE)
 * OAuth 2.0 Mutual-TLS Client Authentication and Certificate-Bound Access Tokens
 * OAuth 2.0 Pushed Authorization Requests (PAR)
-* OAuth 2.0 Authorization Server Metadata --> Optional?
-* OAuth 2.0 Authorization Server Issuer Identification --> Optional?
+* OAuth 2.0 Authorization Server Metadata (optional)
+* OAuth 2.0 Authorization Server Issuer Identification (optional)
 
 # Swiss specific extensions to the FAPI 2.0 security profile
 Topic | Subtopic | Description
