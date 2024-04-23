@@ -40,6 +40,7 @@ See [RFC9126](https://datatracker.ietf.org/doc/html/rfc9126) for more details.
 
 # Swiss specific adaptions and extensions to the FAPI 2.0 security profile
 The following table summarizes topics that will be covered in the FAPI 2.0 Swiss Profile and some hints for the working group what topics have to be covered.
+- [ ] TODO: Turn table below and further topics into the FAPI 2.0 Swiss Profile extension.
 
 Topic | Subtopic | Description
 -- | -- | --
