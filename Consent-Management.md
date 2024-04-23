@@ -12,12 +12,12 @@ This chapter describes the supported implementation patterns for accessing the A
 
 ## Direct implementation
 In the direct implementation pattern, the FI and the TPP have a direct relationship and share specific key material and certificates with each other. Therefore, this pattern is useful for use cases between few involved parties (TPPs and FIs).
-- [ ] Description and depiction according to previous documentation on FAPI
+- [ ] TODO: Description and depiction according to previous documentation on FAPI
 
 ## Central registration authority
 For larger use cases, certificates should be managed and provided by a central registration authority (could also be an FI agreed upon) to avoid point-to-point direct relations and corresponding efforts.
---> Description and depiction according to previous documentation on FAPI
---> Specifics regarding b.Link Consent Management 3.0 as an implementation for this pattern
+- [ ] TODO:Description and depiction according to previous documentation on FAPI
+- [ ] TODO:Specifics regarding b.Link Consent Management 3.0 as an implementation for this pattern
 
 # Generic Workflow
 
