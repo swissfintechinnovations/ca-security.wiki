@@ -13,14 +13,14 @@ With FAPI the OpenID Foundation standardizes secure access use cases between the
 * FI's customer (OAuth terminology: Resource Owner)
 * TPP (OAuth terminology: Client)
 
-Independent of the chosen pattern. The FI has to provide an authorization with the following capabilities:
-* OAuth 2.0 Authorization Framework
-* OAuth 2.0 Bearer Tokens
-* Proof Key for Code Exchange (PKCE)
-* OAuth 2.0 Mutual-TLS Client Authentication and Certificate-Bound Access Tokens
-* OAuth 2.0 Pushed Authorization Requests (PAR)
-* OAuth 2.0 Authorization Server Metadata (optional)
-* OAuth 2.0 Authorization Server Issuer Identification (optional)
+Independent of the chosen pattern. The FI has to provide an authorization service with the following capabilities:
+* OAuth 2.0 Authorization Framework [[RFC6749](https://openid.bitbucket.io/fapi/fapi-2_0-security-profile.html)]
+* OAuth 2.0 Bearer Tokens [[RFC6750](https://openid.bitbucket.io/fapi/fapi-2_0-security-profile.html)]
+* Proof Key for Code Exchange (PKCE) [[RFC7636](https://openid.bitbucket.io/fapi/fapi-2_0-security-profile.html)]
+* OAuth 2.0 Mutual-TLS Client Authentication and Certificate-Bound Access Tokens [[RFC8705](https://openid.bitbucket.io/fapi/fapi-2_0-security-profile.html)]
+* OAuth 2.0 Pushed Authorization Requests (PAR) [[RFC9126](https://openid.bitbucket.io/fapi/fapi-2_0-security-profile.html)]
+* OAuth 2.0 Authorization Server Metadata [[RFC8414](https://openid.bitbucket.io/fapi/fapi-2_0-security-profile.html)] (optional)
+* OAuth 2.0 Authorization Server Issuer Identification [[RFC8414](https://openid.bitbucket.io/fapi/fapi-2_0-security-profile.html)] (optional)
 
 # Swiss specific extensions to the FAPI 2.0 security profile
 Topic | Subtopic | Description
