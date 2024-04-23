@@ -11,13 +11,7 @@ In contrast to the EU, Switzerland does not provide a central registration autho
 
 This page covers the implementation patterns with respective examples.
 
-# Implementation patterns
-This chapter describes the supported implementation patterns for accessing the APIs. The implementation is based on the Common API [FAPI 2.0 Swiss Profile](https://github.com/swissfintechinnovations/ca-security/wiki/FAPI-2.0-Swiss-Profile).
-
-## Direct implementation
-In the direct implementation pattern, the FI and the TPP have a direct relationship and share specific key material and certificates with each other. Therefore, this pattern is useful for use cases between few involved parties (TPPs and FIs).
-
-###OAuth / FAPI
+# Detailed initial consent flow
 Using FAPI, the consent flow can be handled via the integral authorization flow. This means that the customer agrees to a well-defined scope (intention, consequences) and confirms this via the strong customer authentication mechanisms. Important is that the FI and/or TPP explicitly express the scope of the consent.
 
 Initially, a pure OAuth 2.0 authorization code flow is used for the basic consent, i.e., the user allows the TPP to handle the user’s data at the FI within a specific scope (read, write, …). For the more fine-grained authorization of more critical transactions, e.g., payment initiation, FAPI’s concept of pushed authorization requests (PAR) is used to let the user directly authorize specific requests. 
@@ -33,14 +27,18 @@ Initial consent flow and transaction authorization flow with FAPI:
 1. The FI asks the customer if access shall be granted to the TPP.
 1. The customer confirms and the FI provides the customer with an authorization code (front channel).
 1. The customer is redirected to the TPP and provides the authorization code to the TPP, which in turn exchanges the authorization code to tokens (back channel) for later use.
-1. The TPP manages the tokens for later API access to the FI. The established link between the TPP and the FI can be displayed in the TPP's portal. 
+1. The TPP manages the tokens for later API access to the FI. The established link between the TPP and the FI can be displayed in the TPP's portal.
+
+# Implementation patterns
+This chapter describes the supported implementation patterns for accessing the APIs. The implementation is based on the Common API [FAPI 2.0 Swiss Profile](https://github.com/swissfintechinnovations/ca-security/wiki/FAPI-2.0-Swiss-Profile).
+
+## Direct implementation
+In the direct implementation pattern, the FI takes additionally the role of the Trusted Central Authority. As such, the FI and the TPP have a direct relationship and share specific key material and certificates with each other. Therefore, this pattern is useful for use cases between few involved parties (TPPs and FIs) or if the FI wants to manage API access on its own.
+- [ ] TODO: Example flow
 
 ## Central registration authority
-For larger use cases, certificates should be managed and provided by a central registration authority (could also be an FI agreed upon) to avoid point-to-point direct relations and corresponding efforts.
-- [ ] TODO:Description and depiction according to previous documentation on FAPI
-- [ ] TODO:Specifics regarding b.Link Consent Management 3.0 as an implementation for this pattern
-
-
+For large-scale use cases (many TTPs accessing many FIs), certificates should be managed and provided by a central registration authority (could also be an FI agreed upon) to avoid point-to-point direct relations and corresponding efforts in managing the key material.
+- [ ] TODO: Specifics regarding b.Link Consent Management 3.0 as an implementation for this pattern
 
 # Resources
---> Links to RFCs and documentations
+- [ ] TODO: Links to RFCs and documentations
