@@ -3,7 +3,7 @@ Basically, consent management is the explicit expression of the customer's will 
 
 In sensitive use cases such as payment initiation, we can speak of an additional consent, i.e., authorization in that the customer explicitly confirms the specific payment.
 
-The following figure gives a highlevel-overview of establishing the linking between a TPP and an FI.
+The following figure gives a highlevel-overview of establishing the linking between a TPP and an FI as it is done in the EU and many other countries across the world.
 
 ![](https://github.com/CommonAPI-Admin/ca-consent/blob/615fc559d7d97693e674e89a9b164b45a8c5fa12/Consent_Img01.jpg)
 
