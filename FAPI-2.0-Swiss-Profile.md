@@ -40,6 +40,8 @@ See [RFC9126](https://datatracker.ietf.org/doc/html/rfc9126) for more details.
 
 # Swiss specific adaptions and extensions to the FAPI 2.0 security profile
 The following table summarizes topics that will be covered in the FAPI 2.0 Swiss Profile and some hints for the working group what topics have to be covered.
+
+## Swiss specific adaptions
 - [ ] TODO: Turn table below and further topics into the FAPI 2.0 Swiss Profile extension.
 
 Topic | Subtopic | Description
@@ -61,3 +63,32 @@ Resource Servers |   |  
   | End Points | accept access tokens in the HTTP header as in Section 2.1 of OAuth 2.0 Bearer Token Usage (RFC6750)not accept access tokens in the query parameters stated in Section 2.3 of OAuth 2.0 Bearer Token Usage (RFC6750) verify the validity, integrity, expiration and revocation status of access tokenserify that the scope (incl. authorization_details) of the access token authorizes the access to the resource it is representingverify sender-constraining for access tokensidentify the associated entity to the access tokenOpen question: support which signing mechanisms?
   |   |  
 Cryptography and Secrets |   | Define RSA and Elliptic curve keys parameter, define access tokens parameter.
+
+## Security Policy
+[RFC7519 - JSON Web Token (JWT)](https://tools.ietf.org/html/rfc7519)
+
+**JWT Claims**
+Definition | Description | Existing examples | Proposal CH
+-- | -- | -- | --
+"iss" | (Issuer) |   |  
+"sub" | (Subject) | UK: Non Identity Services Providers: Use the Intent/Consent ID for this field.Identity Services Providers: Value at the discretion of the providers. | CH:
+"aud" | (Audience) |   |  
+"exp" | (Expiration Time) | time according to RFC7519UK: The validity length will be at the discretion of the Banks provided that it does not impact the functionality of the APIs. | time according to RFC7519…
+"nbf" | (Not Before) |   |  
+"iat" | (Issued At) | time according to RFC7519
+"jti" | (JWT ID) |   |  
+
+**JOSE Header (JSON Object Signing and Encryption)**
+Definition | Description | Existing examples | Proposal CH
+-- | -- | -- | --
+“alg” | Algorithmus used to sign and to encrypt | UK: This MUST be an algorithm that support asymmetric encryption. | MUST be an algorithm that support asymmetric encryption.
+“kid” |   | UK: This MUST match the certificate id of the certificate. The receiver SHOULD use this value to identify the certificate to be used for verifying the JWS. | MUST match the certificate id of the certificate.
+"cty" | Content Type |   |  
+"typ" | The media type of the JWT |   | JWT
+
+**Security Considerations**
+Definition | Description | Existing examples | Proposal CH
+-- | -- | -- | --
+Trust Decisions |   |   |  
+Signing and Encryption Order |   |   |  
+
