@@ -23,6 +23,8 @@ Independent of the chosen pattern. The FI has to provide an authorization servic
 * OAuth 2.0 Authorization Server Issuer Identification (optional) [[RFC8414](https://datatracker.ietf.org/doc/html/rfc8414)]
 
 # Swiss specific extensions to the FAPI 2.0 security profile
+The following table summarizes topics that will be covered in the FAPI 2.0 Swiss Profile and some hints for the working group what topics have to be covered.
+
 Topic | Subtopic | Description
 -- | -- | --
 Introduction |   | What exactly is the document to be used for? Proposal: Adopt Consumer Data Right standards Australian
