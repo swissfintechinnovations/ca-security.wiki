@@ -1,18 +1,18 @@
-Basically, consent management is the explicit expression of the customer's will that something may be carried out. In a sense, consent is an authorization (in which the intentions and consequences are made explicitly clear to the customer). In OpenBanking, where TPPs are in place in addition to FIs, a basic consent is the question to which extent a TPP may access customer data at the FI: Who, wants access to what (to which service / to whoms data) for how long? How to revoke given consent?
+Basically, consent management is the explicit expression of the customer's will that something may be carried out in their name. In a sense, consent is an authorization (in which the intentions and consequences are made explicitly clear to the customer). In OpenBanking, where TPPs are in place in addition to FIs, a basic consent is the question to which extent a TPP may access customer data at the FI: Who is allowed to access what (service / data) for how long? How to revoke a given consent?
 
-In sensitive use cases such as payment initiation, we can speak of an additional consent, i.e., authorization in that the customer explicitly releases the specific payments.
+In sensitive use cases such as payment initiation, we can speak of an additional consent, i.e., authorization in that the customer explicitly confirms the specific payment.
 
 # Overview
-Differently to the EU, in Switzerland does not exist a central registration authority that is technically provide key material for secure encrypted communication between TPPs and FIs. Hence, commercial intermediaries or the FIs themselves must provide this role themselves. It is therefore crucial to clearly define corresponding standards that streamline the individual implementation.
+In contrast to the EU, Switzerland does not provide a central registration authority providing key material for secure encrypted communication between TPPs and FIs. Hence, commercial intermediaries or the FIs themselves must provide this role themselves. It is therefore crucial to clearly define corresponding standards that streamline the individual implementation.
 
 This page covers the implementation patterns with respective examples.
 
 # Implementation patterns
-This chapter describes the supported implementation patterns for accessing the APIs. The implementation is based on the Common API FAPI 2.0 Swiss Profile.
+This chapter describes the supported implementation patterns for accessing the APIs. The implementation is based on the Common API [FAPI 2.0 Swiss Profile](https://github.com/swissfintechinnovations/ca-security/wiki/FAPI-2.0-Swiss-Profile).
 
 ## Direct implementation
 In the direct implementation pattern, the FI and the TPP have a direct relationship and share specific key material and certificates with each other. Therefore, this pattern is useful for use cases between few involved parties (TPPs and FIs).
---> Description and depiction according to previous documentation on FAPI
+- [ ] Description and depiction according to previous documentation on FAPI
 
 ## Central registration authority
 For larger use cases, certificates should be managed and provided by a central registration authority (could also be an FI agreed upon) to avoid point-to-point direct relations and corresponding efforts.
