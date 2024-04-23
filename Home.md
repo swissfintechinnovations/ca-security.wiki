@@ -17,4 +17,4 @@ The OpenID Foundation's FAPI Working Group already covers the baseline for secur
 Please use the menu to the right to navigate through the available content.
 
 # Additional resources
-(https://github.com/CommonAPI-Admin/ca-consent/blob/09812fed2a49f593db5ac1e48f834403dfd02040/WhitePaper.on.API.Security_v1.0.pdf). 
+ 
