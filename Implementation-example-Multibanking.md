@@ -1,18 +1,16 @@
-# Business Flows (Overview)
+# Overview
+This page describes the sample use cases for Multibanking and the corresponding access control implementation according to [Consent Management](https://github.com/swissfintechinnovations/ca-security/wiki/Consent-Management).
 
-## Multibanking
-A customer wants to do multibanking: Example - The customer also wants to view information from his account at FI2 via the portal of FI1.
+In Multibanking a customer wants to do multibanking: Example - The customer also wants to view information from his account at FI2 via the portal of FI1.
 
-### Assumptions
+# Assumptions
+* The customer is already a customer of both FI1 and FI2 and has a corresponding (secure) login to both.
+* Both FIs are already registered with the TCA (Trusted Central Authority), which can also be one of the FIs if they agree upon. This means that both can communicate securely with each other and confirm that both have implemented the necessary APIs (e.g., XS2A) and a corresponding authorization service as described in [Consent Management](https://github.com/swissfintechinnovations/ca-security/wiki/Consent-Management) is in place.
 
-* The customer is already a customer of both FI1 and FI2 and has a corresponding (secure) login.
-* Both FIs are already registered with the TCA (Trusted Central Authority). This means that both can communicate securely with each other and confirm that both have implemented the necessary APIs (e.g. XS2A) and API security (FAPI).
-
-### Business Flow
-
-1. Customer is logged into FI1 and wants to use multibanking with FI2. Since both FI1 and FI2 are registered with TCA, the customer can select FI2 from a list in the FI1 portal.
-1. The customer gives his consent (defined according to FI1 guidelines) for the connection in the FI1 portal. He then signs in to FI2 via the FAPI flow (FAPI-Flow 2: FI/TPP Initial consent) in order to give his consent there as well (defined according to FI2 guidelines). Afterwards, FIs are sure that the customer has given the consent for multibanking. The two accounts are linked to each other.
-1. The customer can now access information from FI2 on FI1. In the background, the FAPI Flow (FAPI-Flow 3/4: FI/TPP data exchange) is used to securely retrieve the desired information.
+# Business Flow
+1. Customer is logged into FI1 and wants to use multibanking with FI2. Since both FI1 and FI2 are registered with the TCA, the customer can select FI2 from a list in the FI1 portal.
+1. The customer gives his consent (defined according to FI1 guidelines) for the connection in the FI1 portal. He then signs in to FI2 via the FAPI flow (FAPI-Flow 2: FI/TPP Initial consent) in order to give his consent there as well (defined according to FI2 guidelines). Afterwards, the FIs are sure that the customer has given the consent. The two accounts are now "linked" to each other.
+1. The customer can access information from FI2 on FI1. In the background, the FAPI Flow (FAPI-Flow 3/4: FI/TPP data exchange) is used to securely retrieve the desired information.
 
 ![](https://github.com/CommonAPI-Admin/ca-consent/blob/14816dc9e992b6c71e95796bd4bd0c4a0b4b3f64/c1.jpg)
 
