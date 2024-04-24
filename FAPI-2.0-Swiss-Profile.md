@@ -92,3 +92,6 @@ Definition | Description | Existing examples | Proposal CH
 Trust Decisions |   |   |  
 Signing and Encryption Order |   |   |  
 
+# Ressources
+History of FAPI: https://medium.com/@hidebike712/fapi2-explained-8602e52596e5
+
