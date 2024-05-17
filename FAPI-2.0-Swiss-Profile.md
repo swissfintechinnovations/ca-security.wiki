@@ -20,13 +20,14 @@ Independent of the chosen pattern. The FI has to provide an authorization servic
 * OAuth 2.0 Mutual-TLS Client Authentication and Certificate-Bound Access Tokens [[RFC8705](https://datatracker.ietf.org/doc/html/rfc8705)]
 * OAuth 2.0 Rich Authorization Requests (RAR) [[RFC9396](https://datatracker.ietf.org/doc/html/rfc9396)] <-- TO BE CHECKED: Is it needed for SCA use cases? Otherwise we could just stick with PAR only
 * OAuth 2.0 Pushed Authorization Requests (PAR) [[RFC9126](https://datatracker.ietf.org/doc/html/rfc9126)]
-* OAuth 2.0 Authorization Server Metadata (optional) [[RFC8414](https://datatracker.ietf.org/doc/html/rfc8414)]
-* OAuth 2.0 Authorization Server Issuer Identification (optional) [[RFC8414](https://datatracker.ietf.org/doc/html/rfc8414)]
+* OAuth 2.0 Authorization Server Metadata [[RFC8414](https://datatracker.ietf.org/doc/html/rfc8414)]
+* OAuth 2.0 Authorization Server Issuer Identification [[RFC8414](https://datatracker.ietf.org/doc/html/rfc8414)]
+* [ ] TODO: explain CIBA as optional standard for offline SCA use cases
 
 # FAPI 2.0 Core components
 In this section we give a short introduction to FAPI 2.0's core extensions and their purposes.
 
-## Rich Authorization Requests (RAR)
+## Rich Authorization Requests (RAR) --> If RAR not necessary: leave it away and stick with just PAR
 A major problem with OAuth 2.0 is that authorizations can only be granted very roughly. The scope parameter is used for this, which can be used, for example, to specify that a third-party application may access the user profile of the user who has granted the authorization. In relation to APIs, this means that a specific API endpoint can be called. However, as soon as more fine-grained control is required, e.g. restricting the third-party application's access to only credit card transactions for a specific credit card (if several are available), this cannot be restricted with OAuth 2.0 alone.
 
 The standard for Rich Authorization Requests (RAR) was developed based on this consideration. This defines an additional request parameter authorization_details by means of which extended information on authorization is transmitted and signed accordingly by the authorization server. The resource server can then use this information to perform a correspondingly fine-grained authorization.
@@ -34,7 +35,7 @@ The standard for Rich Authorization Requests (RAR) was developed based on this c
 See [RFC9396](https://datatracker.ietf.org/doc/html/rfc9396) for more details.
 
 ## Pushed Authorization Requests (PAR)
-- [ ] TODO: Short description of PAR.
+- [ ] TODO: Short description of PAR and link to specification.
 
 See [RFC9126](https://datatracker.ietf.org/doc/html/rfc9126) for more details.
 
