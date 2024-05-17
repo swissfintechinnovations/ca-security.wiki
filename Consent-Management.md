@@ -34,7 +34,7 @@ With the above described Consent Management, coarse-grained authorization for ac
 
 Grant Management allows to define fine-grained access control for TPPs and efficient management of existing grants.
 
-- [ ] TODO: Extend with a more detailed overview and ressources such as https://www.authlete.com/developers/grant_management/
+- [ ] TODO: Extend with a more detailed overview and ressources based on https://openid.net/specs/oauth-v2-grant-management-ID1.html
 
 # Implementation patterns
 This chapter describes the supported implementation patterns for accessing the APIs. The implementation is based on the Common API [FAPI 2.0 Swiss Profile](https://github.com/swissfintechinnovations/ca-security/wiki/FAPI-2.0-Swiss-Profile).
