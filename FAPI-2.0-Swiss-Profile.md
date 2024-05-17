@@ -23,6 +23,7 @@ Independent of the chosen pattern. The FI has to provide an authorization servic
 * OAuth 2.0 Authorization Server Metadata [[RFC8414](https://datatracker.ietf.org/doc/html/rfc8414)]
 * OAuth 2.0 Authorization Server Issuer Identification [[RFC8414](https://datatracker.ietf.org/doc/html/rfc8414)]
 * [ ] TODO: explain CIBA as optional standard for offline SCA use cases
+* [ ] TODO: check wether or not OIDC should be an optional part of the Swiss profile
 
 # FAPI 2.0 Core components
 In this section we give a short introduction to FAPI 2.0's core extensions and their purposes.
