@@ -9,4 +9,3 @@
 - [Implementation example Multibanking](https://github.com/swissfintechinnovations/ca-security/wiki/Implementation-example-Multibanking)
 - [Strong Customer Authentication (SCA)](https://github.com/swissfintechinnovations/ca-security/wiki/Strong-Customer-Authentication-(SCA))
 <br/>
-<script>alert("Test");</script>
