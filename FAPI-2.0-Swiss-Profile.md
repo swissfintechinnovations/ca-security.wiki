@@ -1,9 +1,9 @@
 # Overview
-Financial-grade API (FAPI) is an API security profile based on the OAuth 2.0 framework suitable for protecting APIs in high-value scenarios. It allows to be restricted for the purpose of its application for accessing the Common APIs in a standardized way. Therefore, Common API pushes a FAPI Swiss Finish definition, which defines among others the following specialities with regard to the Swiss data protection law:
+Financial-grade API (FAPI) is an API security profile based on the OAuth 2.0 framework suitable for protecting APIs in high-value scenarios. It allows to be restricted for the purpose of its application for accessing the Common APIs in a standardized way. Therefore, Common API pushes a FAPI Swiss Finish definition, which defines among others the following specialties with regard to the Swiss data protection law:
 
 * Security Policy (JWT)
 * Discovery Standards
-* Requirements for central authorities to manage the back channel authentication (Privat, Public)
+* Requirements for central authorities to manage the back channel authentication (private, public)
 
 This page concludes the specific implementation of FAPI 2.0 for Open Finance use cases in Switzerland.
 
@@ -18,34 +18,34 @@ Independent of the chosen pattern. The FI has to provide an authorization servic
 * OAuth 2.0 Bearer Tokens [[RFC6750](https://datatracker.ietf.org/doc/html/rfc6750)]
 * Proof Key for Code Exchange (PKCE) [[RFC7636](https://datatracker.ietf.org/doc/html/rfc7636)]
 * OAuth 2.0 Mutual-TLS Client Authentication and Certificate-Bound Access Tokens [[RFC8705](https://datatracker.ietf.org/doc/html/rfc8705)] <-- To be used by SaaS Clients
-* OAuth 2.0 Demonstrating Proof of Possession (DPoP) [[RFC9449](https://openid.bitbucket.io/fapi/fapi-2_0-security-profile.html#RFC9449)] <-- TO BE CHECKED: it is intended to be used by Clients for which client certificates are not a viable option, e.g., SPAs.
+* OAuth 2.0 Demonstrating Proof of Possession (DPoP) [[RFC9449](https://openid.bitbucket.io/fapi/fapi-2_0-security-profile.html#RFC9449)] <-- TO BE CHECKED: it is intended to be used by Clients for which client certificates are not a viable option, e.g., Single Page Applications (SPA).
 * OAuth 2.0 Pushed Authorization Requests (PAR) [[RFC9126](https://datatracker.ietf.org/doc/html/rfc9126)]
 * OAuth 2.0 Authorization Server Metadata [[RFC8414](https://datatracker.ietf.org/doc/html/rfc8414)]
 * OAuth 2.0 Authorization Server Issuer Identification [[RFC8414](https://datatracker.ietf.org/doc/html/rfc8414)]
 
 * [ ] TODO: explain CIBA as optional standard for offline SCA use cases, might be linked with RAR (see below)
-* [ ] TODO: check wether or not OIDC should be an optional part of the Swiss profile
+* [ ] TODO: check whether or not OIDC should be an optional part of the Swiss profile
 * [ ] TODO: check whether OAuth 2.0 Rich Authorization Requests (RAR) [[RFC9396](https://datatracker.ietf.org/doc/html/rfc9396)] is needed for SCA use cases, e.g., as a "container" for authorization details for CIBA requests
 
 # FAPI 2.0 Core components
 In this section we give a short introduction to FAPI 2.0's core extensions and their purposes.
 
 ## Pushed Authorization Requests (PAR)
-Pushed Authorization Requests (PAR) improve the security of OAuth and OIDC flows by moving authorization parameters from the front channel (redirect URL in the browser) to the back channel (direct machine to machine https calls on the back end).
+Pushed Authorization Requests (PAR) improve the security of OAuth and OIDC flows by moving authorization parameters from the front-channel (redirect URL in the browser) to the back-channel (direct machine to machine https calls on the back-end).
 
 See [RFC9126](https://datatracker.ietf.org/doc/html/rfc9126) for more details.
 
 ## Demonstrating Proof of Possession (DPoP)
 The Demonstration of Proof-of-Possession (DPoP) is a mechanism that supports sender constraint token. It gives you a way to tie an access token to the client who gets it. This means that the access token is no longer a bearer token, the client must provide a proof of possession in order to use the token.
 
-The DPoP mechanism has been designed to be used in scenarios where stronger means of proof of possession cannot be used. For example, when the client is not able to utilise mutual TLS, such as single page applications that do not have a backend. 
+The DPoP mechanism has been designed to be used in scenarios where stronger means of proof of possession cannot be used. For example, when the client is not able to utilize mutual TLS, such as Single Page Applications that do not have a back-end. 
 
 # FAPI 2.0 Additional components
 
 ## Rich Authorization Requests (RAR) --> If RAR not necessary: leave it away and stick with just PAR
-OAuth 2.0 Rich Authorization Requests (RAR) [[RFC9396](https://openid.bitbucket.io/fapi/fapi-2_0-security-profile.html#RFC9396)] is recommended when the scope parameter is not expressive enough to convey the authorization that a client wants to obtain, e.g. restricting the third-party application's access to only credit card transactions for a specific credit card (if several are available). This cannot be restricted with the OAuth 2.0 scope parameter.
+OAuth 2.0 Rich Authorization Requests (RAR) [[RFC9396](https://openid.bitbucket.io/fapi/fapi-2_0-security-profile.html#RFC9396)] is recommended when the `scope` parameter is not expressive enough to convey the authorization that a client wants to obtain, e.g. restricting the third-party application's access to only credit card transactions for a specific credit card (if several are available). This cannot be restricted with the OAuth 2.0 `scope` parameter.
 
-The standard for Rich Authorization Requests (RAR) was developed based on this consideration. This defines an additional request parameter authorization_details by means of which extended information on authorization is transmitted and signed accordingly by the authorization server. The resource server can then use this information to perform a correspondingly fine-grained authorization.
+The standard for Rich Authorization Requests (RAR) was developed based on this consideration. This defines an additional request parameter `authorization_details` by means of which extended information on authorization is transmitted and signed accordingly by the authorization server. The resource server can then use this information to perform a correspondingly fine-grained authorization.
 
 In the context of FAPI 2.0 the RAR shall use PAR as delivery method.
 
@@ -53,7 +53,7 @@ See [RFC9396](https://datatracker.ietf.org/doc/html/rfc9396) for more details.
 
 ## FAPI Client Initiated Backchannel Authentication (CIBA)
 
-FAPI Client Initiated Backchannel Authentication is recommended when support is required for decoupled or cross device flows.
+FAPI Client Initiated Backchannel Authentication is recommended when support is required for decoupled or cross device flows. The RAR parameter `authorization_details` can be used instead of or in addition to the `scope` parameter.
 
 
 # Swiss specific adaptions and extensions to the FAPI 2.0 security profile
@@ -70,15 +70,13 @@ Security Profile |   | This information security profile builds upon the founda
 Network Layer Protection |   | TLS, HSTS, DNSSEC, …
 Authorization Servers |   |  
   | Distribute discovery metadata | Specified in OIDD, RFC8414
-  | Authentication Flows | Support authorization code grantReject password credentials grant or the implicit grantRFC6749If it is desired to provide the authenticated user's identifier to the client in the token response, the authorization server shall support OpenID Connect (OpenID).support signed authorization responses via JWT Secured Authorization Response Mode for OAuth 2.0 (JARM)
-  | Client Authentication | client-authenticated pushed authorization requests (I-D.ietf-oauth-par)reject authorization requests sent without I-D.ietf-oauth-par or authorization request parameters sent outside of the PAR request, except for request_uri and client_idreject pushed authorization requests without client authenticationMutual TLS for OAuth Client Authentication as specified in section 2 of RFC8705 or private_key_jwt as specified in section 9 of OpenIDrequire PKCE (RFC7636) with S256 as the code challenge method…
-  | Tokens | only issue authorization codes and refresh tokens that are sender-constrainedreturn an iss parameter in the authorization response according to I-D.ietf-oauth-iss-auth-resreject an authorization code (section 1.3.1 of RFC6749 if it has been previously used provide a means for resource servers to verify the validity, integrity, sender-constraining, scope (incl. authorization_details), expiration and revocation status of an access token, either by providing an introspection endpoint (RFC7662), by exposing signature verification keys, or by deployment-specific means.
-  | End Points | require that redirect URIs use the https schemerequire the redirect_uri parameter in authorization requests and evaluate only this parameter to ensure authenticity and integrity of the redirect URIreject an authorization code (section 1.3.1 of RFC6749) if it has been previously usedprovide a means for resource servers to verify the validity, integrity, sender-constraining, scope (incl. authorization_details), expiration and revocation status of an access token, either by providing an introspection endpoint [@!RFC7662], by exposing signature verification keys, or by deployment-specific means.support signed request objects according to JAR (I-D.ietf-oauth-jwsreq) at the PAR endpoint (@I-D.ietf-oauth-par)
-  |   |  
-Clients |   | use the authorization code grant described in (RFC6749)use pushed authorization requests according to (I-D.ietf-oauth-par)support sender-constrained access tokens using Mutual TLS as described in (RFC8705)support client authentication using one of the following methods:Mutual TLS for OAuth Client Authentication as specified in section 2 of (RFC8705)private_key_jwt as specified in section 9 of (OpenID)use PKCE (RFC7636) with S256 as the code challenge methodsend access tokens in the HTTP header as in Section 2.1 of OAuth 2.0 Bearer Token Usage (RFC6750)check the iss parameter in the authorization response according to (I-D.ietf-oauth-iss-auth-res) to prevent Mix-Up attackssign request objects according to JAR (I-D.ietf-oauth-jwsreq) at the PAR endpoint (I-D.ietf-oauth-par)ensure that authorization responses are signed using either (JARM) or via an ID Token as a detached signature (OpenID)verify the respective signatures
-  |   |  
+  | Authentication Flows | Support authorization code grant.<br>Reject password credentials grant or the implicit grant. RFC6749<br>If it is desired to provide the authenticated user's identifier to the client in the token response, the authorization server shall support OpenID Connect (OpenID).<br>support signed authorization responses via JWT Secured Authorization Response Mode for OAuth 2.0 (JARM)
+  | Client Authentication | client-authenticated pushed authorization requests (I-D.ietf-oauth-par)<br>reject authorization requests sent without I-D.ietf-oauth-par or authorization request parameters sent outside of the PAR request, except for `request_uri` and `client_id`<br>reject pushed authorization requests without client authentication<br>Mutual TLS for OAuth Client Authentication as specified in section 2 of RFC8705 or `private_key_jwt` as specified in section 9 of OpenID<br>require PKCE (RFC7636) with `S256` as the code challenge method…
+  | Tokens | only issue authorization codes and refresh tokens that are sender-constrained<br>return an `iss` parameter in the authorization response according to I-D.ietf-oauth-iss-auth-res<br>reject an authorization code (section 1.3.1 of RFC6749 if it has been previously used provide a means for resource servers to verify the validity, integrity, sender-constraining, scope (incl. authorization_details), expiration and revocation status of an access token, either by providing an introspection endpoint (RFC7662), by exposing signature verification keys, or by deployment-specific means.
+  | End Points | require that redirect URIs use the https scheme<br>require the `redirect_uri` parameter in authorization requests and evaluate only this parameter to ensure authenticity and integrity of the redirect URI<br>reject an authorization code (section 1.3.1 of RFC6749) if it has been previously used<br>provide a means for resource servers to verify the validity, integrity, sender-constraining, scope (incl. authorization_details), expiration and revocation status of an access token, either by providing an introspection endpoint [@!RFC7662], by exposing signature verification keys, or by deployment-specific means<br>support signed request objects according to JAR (I-D.ietf-oauth-jwsreq) at the PAR endpoint (@I-D.ietf-oauth-par)
+ Clients |   | use the authorization code grant described in (RFC6749)<br>use pushed authorization requests according to (I-D.ietf-oauth-par)<br>support sender-constrained access tokens using Mutual TLS as described in (RFC8705)<br>support client authentication using one of the following methods: Mutual TLS for OAuth Client Authentication as specified in section 2 of (RFC8705)<br>private_key_jwt as specified in section 9 of (OpenID)use PKCE (RFC7636) with `S256` as the code challenge method<br>send access tokens in the HTTP header as in Section 2.1 of OAuth 2.0 Bearer Token Usage (RFC6750)<br>check the `iss` parameter in the authorization response according to (I-D.ietf-oauth-iss-auth-res) to prevent Mix-Up attacks<br>sign request objects according to JAR (I-D.ietf-oauth-jwsreq) at the PAR endpoint (I-D.ietf-oauth-par)<br>ensure that authorization responses are signed using either (JARM) or via an ID Token as a detached signature (OpenID)<br>verify the respective signatures
 Resource Servers |   |  
-  | End Points | accept access tokens in the HTTP header as in Section 2.1 of OAuth 2.0 Bearer Token Usage (RFC6750)not accept access tokens in the query parameters stated in Section 2.3 of OAuth 2.0 Bearer Token Usage (RFC6750) verify the validity, integrity, expiration and revocation status of access tokenserify that the scope (incl. authorization_details) of the access token authorizes the access to the resource it is representingverify sender-constraining for access tokensidentify the associated entity to the access tokenOpen question: support which signing mechanisms?
+  | End Points | accept access tokens in the HTTP header as in Section 2.1 of OAuth 2.0 Bearer Token Usage (RFC6750)<br>not accept access tokens in the query parameters stated in Section 2.3 of OAuth 2.0 Bearer Token Usage (RFC6750)<br>verify the validity, integrity, expiration and revocation status of access tokens<br>verify that the `scope` (incl. `authorization_details`) of the access token authorizes the access to the resource it is representing<br>verify sender-constraining for access tokens<br>identify the associated entity to the access token<br>[ ] Open question: support which signing mechanisms?
   |   |  
 Cryptography and Secrets |   | Define RSA and Elliptic curve keys parameter, define access tokens parameter.
 
