@@ -42,18 +42,20 @@ The DPoP mechanism has been designed to be used in scenarios where stronger mean
 
 # FAPI 2.0 Additional components
 
-## Rich Authorization Requests (RAR) --> If RAR not necessary: leave it away and stick with just PAR
+## Rich Authorization Requests (RAR) 
 OAuth 2.0 Rich Authorization Requests (RAR) [[RFC9396](https://openid.bitbucket.io/fapi/fapi-2_0-security-profile.html#RFC9396)] is recommended when the `scope` parameter is not expressive enough to convey the authorization that a client wants to obtain, e.g. restricting the third-party application's access to only credit card transactions for a specific credit card (if several are available). This cannot be restricted with the OAuth 2.0 `scope` parameter.
 
 The standard for Rich Authorization Requests (RAR) was developed based on this consideration. This defines an additional request parameter `authorization_details` by means of which extended information on authorization is transmitted and signed accordingly by the authorization server. The resource server can then use this information to perform a correspondingly fine-grained authorization.
 
 In the context of FAPI 2.0 the RAR shall use PAR as delivery method.
 
+&#8505; At the moment, there is no expressed urgent need to develop guidelines or specifications for the use of RAR. 
+
 See [RFC9396](https://datatracker.ietf.org/doc/html/rfc9396) for more details.
 
 ## FAPI Client Initiated Backchannel Authentication (CIBA)
 
-FAPI Client Initiated Backchannel Authentication is recommended when support is required for decoupled or cross device flows. The RAR parameter `authorization_details` can be used instead of or in addition to the `scope` parameter.
+FAPI Client Initiated Backchannel Authentication is recommended when support is required for decoupled or cross device flows. The RAR parameter `authorization_details` can be used instead of, or in addition to the `scope` parameter.
 
 
 # Swiss specific adaptions and extensions to the FAPI 2.0 security profile
