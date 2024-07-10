@@ -1,5 +1,5 @@
 # Overview
-Financial-grade API (FAPI) is an API security profile based on the OAuth 2.0 framework suitable for protecting APIs in high-value scenarios. It allows to be restricted for the purpose of its application for accessing the Common APIs in a standardized way. Therefore, Common API pushes a FAPI Swiss Finish definition, which defines among others the following specialties with regard to the Swiss data protection law:
+Financial-grade API (FAPI) is an API security profile based on the OAuth 2.0 framework suitable for protecting APIs in medium- and high-value scenarios. It allows to be restricted for the purpose of its application for accessing the Common APIs in a standardized way. Therefore, Common API pushes a FAPI Swiss Finish definition, which defines among others the following specialties with regard to the Swiss data protection law:
 
 * Security Policy (JWT)
 * Discovery Standards
@@ -17,15 +17,11 @@ Independent of the chosen pattern. The FI has to provide an authorization servic
 * OAuth 2.0 Authorization Framework [[RFC6749](https://datatracker.ietf.org/doc/html/rfc6749)]
 * OAuth 2.0 Bearer Tokens [[RFC6750](https://datatracker.ietf.org/doc/html/rfc6750)]
 * Proof Key for Code Exchange (PKCE) [[RFC7636](https://datatracker.ietf.org/doc/html/rfc7636)]
-* OAuth 2.0 Mutual-TLS Client Authentication and Certificate-Bound Access Tokens [[RFC8705](https://datatracker.ietf.org/doc/html/rfc8705)] <-- To be used by SaaS Clients
-* OAuth 2.0 Demonstrating Proof of Possession (DPoP) [[RFC9449](https://openid.bitbucket.io/fapi/fapi-2_0-security-profile.html#RFC9449)] <-- TO BE CHECKED: it is intended to be used by Clients for which client certificates are not a viable option, e.g., Single Page Applications (SPA).
+* OAuth 2.0 Mutual-TLS Client Authentication and Certificate-Bound Access Tokens [[RFC8705](https://datatracker.ietf.org/doc/html/rfc8705)] &#8505; To be used by SaaS Clients
+* OAuth 2.0 Demonstrating Proof of Possession (DPoP) [[RFC9449](https://openid.bitbucket.io/fapi/fapi-2_0-security-profile.html#RFC9449)] &#8505; TO BE CHECKED: it is intended to be used by Clients for which client certificates are not a viable option, e.g., Single Page Applications (SPA).
 * OAuth 2.0 Pushed Authorization Requests (PAR) [[RFC9126](https://datatracker.ietf.org/doc/html/rfc9126)]
 * OAuth 2.0 Authorization Server Metadata [[RFC8414](https://datatracker.ietf.org/doc/html/rfc8414)]
 * OAuth 2.0 Authorization Server Issuer Identification [[RFC8414](https://datatracker.ietf.org/doc/html/rfc8414)]
-
-* [ ] TODO: explain CIBA as optional standard for offline SCA use cases, might be linked with RAR (see below)
-* [ ] TODO: check whether or not OIDC should be an optional part of the Swiss profile
-* [ ] TODO: check whether OAuth 2.0 Rich Authorization Requests (RAR) [[RFC9396](https://datatracker.ietf.org/doc/html/rfc9396)] is needed for SCA use cases, e.g., as a "container" for authorization details for CIBA requests
 
 # FAPI 2.0 Core components
 In this section we give a short introduction to FAPI 2.0's core extensions and their purposes.
@@ -43,11 +39,11 @@ The DPoP mechanism has been designed to be used in scenarios where stronger mean
 # FAPI 2.0 Additional components
 
 ## Rich Authorization Requests (RAR) 
-OAuth 2.0 Rich Authorization Requests (RAR) [[RFC9396](https://openid.bitbucket.io/fapi/fapi-2_0-security-profile.html#RFC9396)] is recommended when the `scope` parameter is not expressive enough to convey the authorization that a client wants to obtain, e.g. restricting the third-party application's access to only credit card transactions for a specific credit card (if several are available). This cannot be restricted with the OAuth 2.0 `scope` parameter.
+OAuth 2.0 Rich Authorization Requests (RAR) [[RFC9396](https://www.rfc-editor.org/rfc/rfc9396.html)] is recommended when the `scope` parameter is not expressive enough to convey the authorization that a client wants to obtain, e.g. restricting the third-party application's access to only credit card transactions for a specific credit card (if several are available). This cannot be restricted with the OAuth 2.0 `scope` parameter.
 
 The standard for Rich Authorization Requests (RAR) was developed based on this consideration. This defines an additional request parameter `authorization_details` by means of which extended information on authorization is transmitted and signed accordingly by the authorization server. The resource server can then use this information to perform a correspondingly fine-grained authorization.
 
-In the context of FAPI 2.0 the RAR shall use PAR as delivery method.
+In the context of FAPI 2.0 Swiss Profile the delivery method for RAR shall be PAR.
 
 &#8505; At the moment, there is no expressed urgent need to develop guidelines or specifications for the use of RAR. 
 
@@ -60,6 +56,13 @@ FAPI Client Initiated Backchannel Authentication is recommended when support is 
 
 # Swiss specific adaptions and extensions to the FAPI 2.0 security profile
 The following table summarizes topics that will be covered in the FAPI 2.0 Swiss Profile and some hints for the working group what topics have to be covered.
+
+
+
+* [ ] TODO: check whether or not OIDC should be an optional part of the Swiss profile
+* [ ] TODO: check whether OAuth 2.0 Rich Authorization Requests (RAR) [[RFC9396](https://datatracker.ietf.org/doc/html/rfc9396)] is needed for SCA use cases, e.g., as a "container" for authorization details for CIBA requests
+
+
 
 ## Swiss specific adaptions
 - [ ] TODO: Turn table below and further topics into the FAPI 2.0 Swiss Profile extension.
