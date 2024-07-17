@@ -2,10 +2,13 @@ In general, the terms and definitions set out in the [FAPI 2.0 Security Profile 
 
 # Glossary
 
+- [ ] add table of glossary entries
 
+Entry
+> Description
 
 # Terminology
-
+- [ ] add table of terms
 
 ## External references 
 
