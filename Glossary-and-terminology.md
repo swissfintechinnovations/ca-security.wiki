@@ -21,6 +21,8 @@ This glossary covers the essential concepts, technologies, and roles involved in
 
   * **Authorization Server**: The server that issues access tokens to third-party applications after successful authentication and authorization by the resource owner.
 
+  * **Resource Server**: The server hosting the protected resources, such as financial data, which are accessed using access tokens issued by the Authorization Server.
+
   * **Resource Owner**: The entity (typically the end-user) that owns the data and grants permission to access it.
 
   * **Client**: The application requesting access to the resources on behalf of the resource owner.
@@ -32,6 +34,8 @@ This glossary covers the essential concepts, technologies, and roles involved in
   * **Scope**: Specifies the level of access the client is requesting (e.g., read-only access to transaction history).
 
   * **Redirection URI**: The endpoint where an authorization server redirects the user after they have authenticated and authorized a client application. This URI must be pre-registered with the authorization server to prevent unauthorized access.
+
+  * **Authorization Code Flow**: A process where the client first receives an authorization code, which is then exchanged for an access token. This flow is often used for applications where the client can securely store secrets.
 
 * **PAR (Pushed Authorization Request)**: A security enhancement to the OAuth 2.0 protocol where the client sends the authorization request directly to the authorization server instead of through the user-agent (like a browser). This reduces the risk of interception or tampering.
 
@@ -55,6 +59,18 @@ This glossary covers the essential concepts, technologies, and roles involved in
 
 * **JWS (JSON Web Signature)**: A standard for signing data (like a JWT) to ensure its integrity and authenticity. JWS is widely used in OAuth 2.0 to secure tokens and authorization requests.
 
+* **Claims**: Pieces of information asserted about an entity (usually the resource owner), typically included in tokens like JWTs. For example, a claim might state the user's email address or roles.
+
+* **Token Revocation**: The ability to invalidate tokens issued by the authorization server, ensuring that access can be immediately revoked if a token is compromised or no longer needed.
+
+* **Revocation Endpoint**: A URL provided by the Authorization Server where clients can revoke tokens (both access and refresh tokens), terminating the session and access rights granted by that token.
+
+* **Token Introspection**: A method by which a Resource Server can validate the metadata of an OAuth 2.0 token (e.g., its status, scopes, expiration) by querying the Authorization Server.
+
+* **Token Binding**: A technique that ties tokens to a specific client, often using cryptographic methods, to prevent misuse if the token is intercepted or stolen.
+
+* **Consent Granularity**: The ability to provide very fine-grained consent options to the data subject, allowing them to control exactly what data is shared and with whom.
+
 * **MTLS (Mutual TLS)**: A security protocol where both the client and server authenticate each other using TLS (Transport Layer Security) certificates. In open finance, MTLS is often used to secure communication channels between financial institutions and third-party providers.
 
 * **API Gateway**: A server that acts as an entry point for API requests, handling tasks like request routing, rate limiting, authentication, and monitoring. It ensures secure and scalable API management in Open Finance ecosystems.
@@ -62,8 +78,6 @@ This glossary covers the essential concepts, technologies, and roles involved in
 * **OpenID Connect**: An identity layer on top of OAuth 2.0 that allows clients to verify the identity of end-users based on the authentication performed by an authorization server. It is widely used in conjunction with OAuth 2.0 in Open Finance for secure identity verification.
 
 * **PSD2 (Second Payment Services Directive)**: An EU directive aimed at increasing competition and innovation in the financial services sector while enhancing the security of electronic payments and protecting consumers.
-
-* **Data Minimization**: A principle in data protection that suggests only the minimum amount of data necessary for a specific purpose should be collected, used, or shared. This is a crucial concept in Open Finance to protect customer privacy.
 
 # Security Practices and Protocols
 
@@ -73,7 +87,6 @@ This glossary covers the essential concepts, technologies, and roles involved in
 
 * **Audit Logs**: Records that capture detailed information about API requests, including who accessed what data, when, and why. Audit logs are essential for maintaining transparency and accountability in Open Finance.
 
-* **Token Revocation**: The ability to invalidate tokens issued by the authorization server, ensuring that access can be immediately revoked if a token is compromised or no longer needed.
 
 # External References
 - [FAPI 2.0 Security Profile, chapter 3](https://openid.bitbucket.io/fapi/fapi-2_0-security-profile.html#section-3)
