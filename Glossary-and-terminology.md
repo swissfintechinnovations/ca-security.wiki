@@ -14,6 +14,8 @@ This glossary covers the essential concepts, technologies, and roles involved in
 
 * **Third-Party Providers (TPPs)**: Companies or applications that access customer data from financial institutions via APIs to offer services such as budgeting tools, investment advice, or payment services.
 
+* **Regulators**: Government or independent bodies that oversee the compliance and security of open finance practices, ensuring that data sharing occurs in a secure and controlled environment.
+
 # API Access and Security
 * **OAuth 2.0 (Open Authorization)**: An open standard for access delegation commonly used in Open Finance to grant third-party applications limited access to a user's resources without exposing credentials. OAuth 2.0 facilitates secure API access.
 
@@ -29,23 +31,31 @@ This glossary covers the essential concepts, technologies, and roles involved in
 
   * **Scope**: Specifies the level of access the client is requesting (e.g., read-only access to transaction history).
 
+  * **Redirection URI**: The endpoint where an authorization server redirects the user after they have authenticated and authorized a client application. This URI must be pre-registered with the authorization server to prevent unauthorized access.
+
 * **PAR (Pushed Authorization Request)**: A security enhancement to the OAuth 2.0 protocol where the client sends the authorization request directly to the authorization server instead of through the user-agent (like a browser). This reduces the risk of interception or tampering.
 
-* **RAR (Rich Authorization Requests)**: Extends the OAuth 2.0 framework to support complex authorization requirements by allowing clients to request specific access to granular resources. It enables the specification of detailed access requests, like requesting access to a particular account or service.
+* **RAR (Rich Authorization Requests)**: Extends the OAuth 2.0 framework to support complex authorization requirements by allowing clients to request specific access to granular resources. It enables the specification of detailed access requests, like requesting access to a particular account or service. RAR can be used instead of or in combination with OAuth 2.0 scopes.
+
+* **DPoP (Demonstration of Proof of Possession)**: A security mechanism that binds the access token to a particular client by requiring the client to demonstrate possession of a private key associated with the token. It prevents token replay attacks, where an attacker uses a stolen token to access resources.
 
 * **PKCE (Proof Key for Code Exchange)**: An OAuth 2.0 security extension that mitigates the risk of authorization code interception attacks. PKCE is particularly useful in mobile and single-page applications (SPAs) where the client cannot securely store secrets.
 
-* **Consent Management**: A critical component of Open Finance where customers can grant and revoke access to their financial data via a secure and user-friendly interface. Consent management platforms help ensure that customers have control over who can access their data.
+* **Consent Management**: The process and systems involved in obtaining, storing, and managing consumer consent for accessing their financial data. It is crucial for ensuring compliance with regulations and maintaining consumer trust.
 
 
 # Technologies and Standards
-* **FAPI (Financial-grade API)**: A set of security and privacy guidelines for APIs in the financial services industry, developed by the OpenID Foundation. FAPI ensures that data shared via APIs is protected according to the highest standards.
+* **FAPI (Financial-grade API)**: A set of security and privacy standards designed to protect sensitive financial data in APIs, developed by the OpenID Foundation. FAPI is built on OAuth 2.0 and OpenID Connect (OIDC), ensuring secure and private interactions between financial institutions and third parties.
+
+* **OpenID Connect (OIDC)**: An identity layer built on top of OAuth 2.0 that allows clients to verify the identity of end-users based on the authentication performed by an authorization server, as well as to obtain basic profile information about the user.
 
 * **SCA (Strong Customer Authentication)**: A regulation under PSD2 (Second Payment Services Directive) that requires multi-factor authentication for certain transactions, ensuring that the person initiating a transaction is the legitimate account holder.
 
 * **JWT (JSON Web Token)**: A compact, URL-safe token used to securely transmit information between parties as a JSON object. JWTs are often used in OAuth 2.0 for authorization and access tokens.
 
-* **mTLS (Mutual Transport Layer Security)**: A security protocol that ensures both the client and server authenticate each other, providing an additional layer of security for API communication in Open Finance.
+* **JWS (JSON Web Signature)**: A standard for signing data (like a JWT) to ensure its integrity and authenticity. JWS is widely used in OAuth 2.0 to secure tokens and authorization requests.
+
+* **MTLS (Mutual TLS)**: A security protocol where both the client and server authenticate each other using TLS (Transport Layer Security) certificates. In open finance, MTLS is often used to secure communication channels between financial institutions and third-party providers.
 
 * **API Gateway**: A server that acts as an entry point for API requests, handling tasks like request routing, rate limiting, authentication, and monitoring. It ensures secure and scalable API management in Open Finance ecosystems.
 
