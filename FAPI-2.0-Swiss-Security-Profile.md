@@ -1,8 +1,16 @@
-# Overview
+# Introduction
 Financial-grade API (FAPI) is an API security profile based on the OAuth 2.0 framework suitable for protecting APIs in medium- and high-value scenarios. 
 FAPI 2.0 Security Profile, and the underlying specifications, leave a number of choices open to implementors, deployers and/or ecosystems. Therefore, Common API specifies a Swiss security profile to reduce the number of choices, which may further improve security, or make implementation or interoperability easier.
 
-This page concludes the specific implementation of FAPI 2.0 for Open Finance use cases in Switzerland.
+This document concludes the specific implementation of FAPI 2.0 for Open Finance use cases in Switzerland.
+
+## Notational Conventions
+The keywords "shall", "shall not", "should", "should not", "may", and "can" in this document are to be interpreted as described in ISO Directive Part 2 [ISO/IEC Directives, Part 2 - Principles and rules for the structure and drafting of ISO and IEC documents](https://www.iso.org/sites/directives/current/part2/index.xhtml). 
+
+These keywords are not used as dictionary terms such that any occurrence of them shall be interpreted as keywords and are not to be interpreted with their natural language meanings.
+
+## Normative References
+- FAPI 2.0 Security Profile - draft, [<https://openid.bitbucket.io/fapi/fapi-2_0-security-profile.html>](https://openid.bitbucket.io/fapi/fapi-2_0-security-profile.html)
 
 # FAPI 2.0 requirements
 With FAPI the OpenID Foundation standardizes secure access use cases between the 3 parties:
@@ -10,12 +18,12 @@ With FAPI the OpenID Foundation standardizes secure access use cases between the
 * FI's customer (OAuth terminology: Resource Owner)
 * TPP (OAuth terminology: Client)
 
-Independent of the chosen pattern. The FI has to provide an authorization service with the following capabilities:
+The FI has to provide an authorization service with the following capabilities:
 * OAuth 2.0 Authorization Framework [[RFC6749](https://datatracker.ietf.org/doc/html/rfc6749)]
 * OAuth 2.0 Bearer Tokens [[RFC6750](https://datatracker.ietf.org/doc/html/rfc6750)]
 * Proof Key for Code Exchange (PKCE) [[RFC7636](https://datatracker.ietf.org/doc/html/rfc7636)]
-* OAuth 2.0 Mutual-TLS Client Authentication and Certificate-Bound Access Tokens [[RFC8705](https://datatracker.ietf.org/doc/html/rfc8705)] &#8505; To be used by SaaS Clients
-* OAuth 2.0 Demonstrating Proof of Possession (DPoP) [[RFC9449](https://openid.bitbucket.io/fapi/fapi-2_0-security-profile.html#RFC9449)] &#8505; TO BE CHECKED: it is intended to be used by Clients for which client certificates are not a viable option, e.g., Single Page Applications (SPA).
+* OAuth 2.0 Mutual-TLS Client Authentication and Certificate-Bound Access Tokens [[RFC8705](https://datatracker.ietf.org/doc/html/rfc8705)] <br>&#8505; To be used by SaaS Clients
+* OAuth 2.0 Demonstrating Proof of Possession (DPoP) [[RFC9449](https://openid.bitbucket.io/fapi/fapi-2_0-security-profile.html#RFC9449)] <br>&#8505; TO BE CHECKED: it is intended to be used by Clients for which client certificates are not a viable option, e.g., Single Page Applications (SPA). But FAPI 2.0 excludes public clients. How to cope with them?
 * OAuth 2.0 Pushed Authorization Requests (PAR) [[RFC9126](https://datatracker.ietf.org/doc/html/rfc9126)]
 * OAuth 2.0 Authorization Server Metadata [[RFC8414](https://datatracker.ietf.org/doc/html/rfc8414)]
 * OAuth 2.0 Authorization Server Issuer Identification [[RFC8414](https://datatracker.ietf.org/doc/html/rfc8414)]
@@ -49,8 +57,6 @@ See [RFC9396](https://datatracker.ietf.org/doc/html/rfc9396) for more details.
 ## FAPI Client Initiated Backchannel Authentication (CIBA)
 
 FAPI Client Initiated Backchannel Authentication is recommended when support is required for decoupled or cross device flows. The RAR parameter `authorization_details` can be used instead of, or in addition to the `scope` parameter.
-
-
 
 
 # Swiss specific adaptions and extensions to the FAPI 2.0 security profile
