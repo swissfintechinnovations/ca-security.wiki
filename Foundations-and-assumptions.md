@@ -1,6 +1,19 @@
-## Entities & Roles
+# Entities & Roles
 
 ![](https://github.com/CommonAPI-Admin/ca-consent/blob/5df0f830a788254dbbf39a1a1d7d47805f4474cb/c01.jpg)
+
+## Overview
+
+1. **Financial Institutions**: Banks, investment firms, and other entities that offer financial services and use APIs to interact with TPPs and other financial entities.
+
+2. **Third-Party Providers (TPPs)**: Entities that consume APIs provided by financial institutions to offer innovative services like payment initiation, account aggregation, and financial planning.
+
+3. **Consumers**: End-users who benefit from the services provided by financial institutions and TPPs through APIs.
+
+4. **Trusted Central Authority (TCA)**: An authoritative entity that oversees and ensures the security, authenticity, and integrity of the entities interacting within the financial ecosystem. **To be discussed**
+
+5. **Registration Authority (RA)**: An entity responsible for the registration and validation of entities (financial institutions and TPPs) before they are allowed to interact with the API ecosystem.
+
 
 ### User-based Security
 Authentication and authorization of users against portals are not part of Common API’s standardization focus. 
