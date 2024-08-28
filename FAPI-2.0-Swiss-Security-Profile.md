@@ -84,16 +84,25 @@ Additionally to the requirements based on the FAPI 2.0 Security Profile from Ope
 
 |  Standard / technology | RFC | Implementation | 
 |----------------------- |-----|----------------|
-| HTTP Strict Transport Security (HSTS) | [RFC6797](https://datatracker.ietf.org/doc/html/rfc6797) | mandatory for Service Providers, recommended for Service Users. | 
-| Domain Name System Security Extensions (DNSSEC) | [RFC4033](https://datatracker.ietf.org/doc/html/rfc4033), [RFC4034](https://datatracker.ietf.org/doc/html/rfc4034), [RFC4035](https://datatracker.ietf.org/doc/html/rfc4035) | mandatory for all parties. |
-| DNS Certification Authority Authorization (CAA) | [RFC8659](https://datatracker.ietf.org/doc/html/rfc8659) | mandatory for all parties. |
+| HTTP Strict Transport Security (HSTS) | [RFC6797](https://datatracker.ietf.org/doc/html/rfc6797) | mandatory | 
+| Domain Name System Security Extensions (DNSSEC) | [RFC4033](https://datatracker.ietf.org/doc/html/rfc4033), [RFC4034](https://datatracker.ietf.org/doc/html/rfc4034), [RFC4035](https://datatracker.ietf.org/doc/html/rfc4035) | mandatory |
+| DNS Certification Authority Authorization (CAA) | [RFC8659](https://datatracker.ietf.org/doc/html/rfc8659) | mandatory |
 
+### Deviations from chapter 5. Security profile
+
+| Section | Item | Change |
+|----|---|------|
+| Network Layer | 5.2.1 | DNSSEC and CAA shall both be implemented by Service Providers and Service Users |
+| Profile | 5.3.2 | Ecosystems with a hub-and-spoke architecture may provide Authorization Server Metadata using a directory. The directory shall be maintained by (or under the supervision of) the Registration Authority of the ecosystem. The directory must meet the requirements for Authorization Servers stated in 5.2.1. including the deviations defined above. |
+
+
+**NOTE**
 
 The following table summarizes topics that will be covered in the FAPI 2.0 Swiss Profile and some hints for the working group what topics have to be covered.
 
 
 
-## Swiss specific adaptions
+## Swiss specific implementation 
 - [ ] TODO: Turn table below and further topics into the FAPI 2.0 Swiss Profile extension.
 
 Topic | Subtopic | Description
