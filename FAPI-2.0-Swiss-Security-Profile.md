@@ -73,6 +73,8 @@ The Swiss FAPI 2.0 Security Profile is based on the following standards and tech
 | OAuth 2.0 Authorization Server Issuer Identification	                                | [RFC9207](https://datatracker.ietf.org/doc/html/rfc9207) | mandatory       |
 | OpenID Connect	                                                                    | [OIDC](http://openid.net/specs/openid-connect-core-1_0.html) | optional       |
 
+* [x] check whether or not OIDC should be an optional part of the Swiss profile <br>&#8505; It should be included as optional &#9989;
+* [ ] check whether OAuth 2.0 Rich Authorization Requests (RAR) [[RFC9396](https://datatracker.ietf.org/doc/html/rfc9396)] is needed for SCA use cases, e.g., as a "container" for authorization details for CIBA requests <br>&#8505; it should also be allowed for the PAR preceding the authorization flow as an alternative to or as an addition to the standard OAuth2 request parameters (to be clarified).
 
 
 
@@ -89,8 +91,6 @@ Additionally to the requirements based on the FAPI 2.0 Security Profile from Ope
 
 The following table summarizes topics that will be covered in the FAPI 2.0 Swiss Profile and some hints for the working group what topics have to be covered.
 
-* [ ] check whether or not OIDC should be an optional part of the Swiss profile <br>&#8505; It should be included as optional
-* [ ] check whether OAuth 2.0 Rich Authorization Requests (RAR) [[RFC9396](https://datatracker.ietf.org/doc/html/rfc9396)] is needed for SCA use cases, e.g., as a "container" for authorization details for CIBA requests <br>&#8505; it should also be allowed for the PAR preceding the authorization flow as an alternative to or as an addition to the standard OAuth2 request parameters (to be clarified).
 
 
 ## Swiss specific adaptions
