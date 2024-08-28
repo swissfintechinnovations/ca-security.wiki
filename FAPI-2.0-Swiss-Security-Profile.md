@@ -22,8 +22,8 @@ The FI has to provide an authorization service with the following capabilities:
 * OAuth 2.0 Authorization Framework [[RFC6749](https://datatracker.ietf.org/doc/html/rfc6749)]
 * OAuth 2.0 Bearer Tokens [[RFC6750](https://datatracker.ietf.org/doc/html/rfc6750)]
 * Proof Key for Code Exchange (PKCE) [[RFC7636](https://datatracker.ietf.org/doc/html/rfc7636)]
-* OAuth 2.0 Mutual-TLS Client Authentication and Certificate-Bound Access Tokens [[RFC8705](https://datatracker.ietf.org/doc/html/rfc8705)] <br>&#8505; To be used by SaaS Clients
-* OAuth 2.0 Demonstrating Proof of Possession (DPoP) [[RFC9449](https://openid.bitbucket.io/fapi/fapi-2_0-security-profile.html#RFC9449)] <br>&#8505; TO BE CHECKED: it is intended to be used by Clients for which client certificates are not a viable option, e.g., Single Page Applications (SPA). But FAPI 2.0 excludes public clients. How to cope with them?
+* OAuth 2.0 Mutual-TLS Client Authentication and Certificate-Bound Access Tokens [[RFC8705](https://datatracker.ietf.org/doc/html/rfc8705)]
+* OAuth 2.0 Demonstrating Proof of Possession (DPoP) [[RFC9449](https://openid.bitbucket.io/fapi/fapi-2_0-security-profile.html#RFC9449)]
 * OAuth 2.0 Pushed Authorization Requests (PAR) [[RFC9126](https://datatracker.ietf.org/doc/html/rfc9126)]
 * OAuth 2.0 Authorization Server Metadata [[RFC8414](https://datatracker.ietf.org/doc/html/rfc8414)]
 * OAuth 2.0 Authorization Server Issuer Identification [[RFC8414](https://datatracker.ietf.org/doc/html/rfc8414)]
@@ -67,13 +67,24 @@ The Swiss FAPI 2.0 Security Profile is based on the following standards and tech
 | OAuth 2.0 Bearer Token	                                                            | [RFC6750](https://datatracker.ietf.org/doc/html/rfc6750) | mandatory       |
 | Proof Key for Code Exchange by OAuth Public Clients (PKCE)                            | [RFC7636](https://datatracker.ietf.org/doc/html/rfc7636) | mandatory       |
 | OAuth 2.0 Mutual-TLS Client Authentication and Certificate-Bound Access Tokens (MTLS) | [RFC8705](https://datatracker.ietf.org/doc/html/rfc8705) | mandatory for SaaS clients   |
-| OAuth 2.0 Demonstrating Proof of Possession (DPoP)                                    | [RFC9449](https://datatracker.ietf.org/doc/html/rfc9449) | mandatory for Offline TPPs, consumer devices, and other devices where the use of client certificates (for mTLS) is not a feasible option |
+| OAuth 2.0 Demonstrating Proof of Possession (DPoP)                                    | [RFC9449](https://datatracker.ietf.org/doc/html/rfc9449) | mandatory for Offline TPPs, consumer devices, and other devices where the use of client certificates (for mTLS) is not a feasible option <br>&#8505; TO BE CHECKED: some of the above mentioned client types are public clients, e.g., Single Page Applications (SPA). FAPI 2.0 excludes public clients: How to cope with this fact? |
 | OAuth 2.0 Pushed Authorization Requests (PAR)	                                        | [RFC9126](https://datatracker.ietf.org/doc/html/rfc9126) | mandatory       |
 | OAuth 2.0 Authorization Server Metadata	                                            | [RFC8414](https://datatracker.ietf.org/doc/html/rfc8414) | mandatory       |
 | OAuth 2.0 Authorization Server Issuer Identification	                                | [RFC9207](https://datatracker.ietf.org/doc/html/rfc9207) | mandatory       |
 | OpenID Connect	                                                                    | [OIDC](http://openid.net/specs/openid-connect-core-1_0.html) | optional       |
 
 
+
+
+## Additional Requirements
+
+Additionally to the requirements based on the FAPI 2.0 Security Profile from OpenId the following requirements have to be met by Service Users and Service Providers as indicated:
+
+|  Standard / technology | RFC | Implementation | 
+|----------------------- |-----|----------------|
+| HTTP Strict Transport Security (HSTS) | [RFC6797](https://datatracker.ietf.org/doc/html/rfc6797) | mandatory for Service Providers, recommended for Service Users. | 
+| Domain Name System Security Extensions (DNSSEC) | [RFC4033](https://datatracker.ietf.org/doc/html/rfc4033), [RFC4034](https://datatracker.ietf.org/doc/html/rfc4034), [RFC4035](https://datatracker.ietf.org/doc/html/rfc4035) | mandatory for all parties. |
+| DNS Certification Authority Authorization (CAA) | [RFC8659](https://datatracker.ietf.org/doc/html/rfc8659) | mandatory for all parties. |
 
 
 The following table summarizes topics that will be covered in the FAPI 2.0 Swiss Profile and some hints for the working group what topics have to be covered.
@@ -87,12 +98,12 @@ The following table summarizes topics that will be covered in the FAPI 2.0 Swiss
 
 Topic | Subtopic | Description
 -- | -- | --
-Introduction |   | What exactly is the document to be used for? Proposal: Adopt Consumer Data Right standards Australian
-Standards |   | Define basic rules such as URI Structure, HTTP Headers, Payload, Common Field Types, Pagination, ID Permanence, Extensibility. Proposal: Adopt Consumer Data Right standards Australian
-Security Profile |   | This information security profile builds upon the foundations of the Financial-grade API 2.0 Baseline & Advanced Profile and other standards relating to Open ID Connect 1.0.
-Network Layer Protection |   | TLS, HSTS, DNSSEC, CAA, … Describe, which parts of the FAPI spec are made mandatory, if any (might lead to interoperability  issues)
+Introduction |   | What exactly is the document to be used for? Proposal: Adopt Consumer Data Right standards Australian <br>&#8505; add SU and SP benefits too.
+Standards |   | Define basic rules such as URI Structure, HTTP Headers, Payload, Common Field Types, Pagination, ID Permanence, Extensibility. Proposal: Adopt Consumer Data Right standards Australian <br>&#8505; Put in separate part, like an extension to the FAPI profile
+Security Profile |   | This information security profile builds upon the foundations of the Financial-grade API 2.0 Baseline & Advanced Profile and other standards relating to Open ID Connect 1.0. &#9989;
+Network Layer Protection |   | TLS, HSTS, DNSSEC, CAA, … Describe, which parts of the FAPI spec are made mandatory, if any (might lead to interoperability  issues) &#9989;
 Authorization Servers |   |  
-  | Distribute discovery metadata | Specified in OIDD, RFC8414, describe standard way of doing it, describe bLink
+  | Distribute discovery metadata | Specified in OIDD, RFC8414, describe standard way of doing it  &#9989;, describe bLink 
   | Authentication Flows | Support authorization code grant.<br>Reject password credentials grant or the implicit grant. RFC6749<br>only the authorization code flow and CIBA flows have been through a detailed security analysis<br>If it is desired to provide the authenticated user's identifier to the client in the token response, the authorization server shall support OpenID Connect (OpenID).<br>support signed authorization responses via JWT Secured Authorization Response Mode for OAuth 2.0 (JARM)
   | Client Authentication | client-authenticated pushed authorization requests (I-D.ietf-oauth-par)<br>reject authorization requests sent without I-D.ietf-oauth-par or authorization request parameters sent outside of the PAR request, except for `request_uri` and `client_id`<br>reject pushed authorization requests without client authentication<br>Mutual TLS for OAuth Client Authentication as specified in section 2 of RFC8705 or `private_key_jwt` as specified in section 9 of OpenID<br>require PKCE (RFC7636) with `S256` as the code challenge method…
   | Tokens | only issue authorization codes and refresh tokens that are sender-constrained<br>return an `iss` parameter in the authorization response according to I-D.ietf-oauth-iss-auth-res<br>reject an authorization code (section 1.3.1 of RFC6749 if it has been previously used provide a means for resource servers to verify the validity, integrity, sender-constraining, scope (incl. authorization_details), expiration and revocation status of an access token, either by providing an introspection endpoint (RFC7662), by exposing signature verification keys, or by deployment-specific means.
