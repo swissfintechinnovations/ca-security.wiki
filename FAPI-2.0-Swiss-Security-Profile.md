@@ -43,6 +43,8 @@ The DPoP mechanism has been designed to be used in scenarios where stronger mean
 
 # FAPI 2.0 Additional components
 
+## Grant Management --> 
+
 ## Rich Authorization Requests (RAR) 
 OAuth 2.0 Rich Authorization Requests (RAR) [[RFC9396](https://www.rfc-editor.org/rfc/rfc9396.html)] is recommended when the `scope` parameter is not expressive enough to convey the authorization that a client wants to obtain, e.g. restricting the third-party application's access to only credit card transactions for a specific credit card (if several are available). This cannot be restricted with the OAuth 2.0 `scope` parameter.
 
