@@ -14,6 +14,51 @@
 
 5. **Registration Authority (RA)**: An entity responsible for the registration and validation of entities (financial institutions and TPPs) before they are allowed to interact with the API ecosystem.
 
+## Trusted Central Authority (TCA)
+
+A single TCA for the whole financial industry is probably not feasible in Switzerland without a legal mandate. 
+
+The existing and emerging API ecosystems will each have to provide a trusted central authority for their participants.
+
+These "local" TCAs play a pivotal role in maintaining the integrity and security of their financial API ecosystem. The main responsibilities in their area of authority are:
+
+* **Trust Management**: 
+  * Define admission criteria which must represent the financial and technical protection requirements of the respective applications demanded by regulation and the service providers.
+  * Maintain a directory of trusted entities, their identification credentials (API keys, certificates, CNs, ...) and other required metadata.
+  * Ensure that the entities comply with their admission criteria.
+  * Must make their admission criteria publicly available.
+  * "Local" TCAs can trust each other if they if they consider each other's admission criteria trustworthy.
+  * Obligations and liability arising from mutual trust must be negotiated bilaterally. **to be discussed**
+
+* **Incident Response Coordination**: Leading efforts in case of security breaches or incidents involving APIs.
+
+### Registration Authority (RA)
+The RA is crucial for validating and registering entities before they can participate in the financial API ecosystem. Responsibilities include:
+
+* **Entity Validation**: Verifying the identity and legitimacy of financial institutions and TPPs.
+* **Compliance Verification**: Ensuring that entities meet regulatory, security and API requirements before granting access to production.
+* **Credential Issuance**: Providing credentials such as API keys or tokens to registered entities.
+
+
+### Certification Authority (CA)
+
+TCAs may decide to use an internal CA. Alternatively they also may rely on one or more external CAs. 
+
+A CA Manages certificates needed for trusted, secure communication between FIs and TPPs. Responsibilities include:
+
+CTA Using own PKI:
+* **Certificate Issuance**: Issue trustworthy certificates that 
+* **Certificate Life-cycle Management**: Update revocation lists
+
+Using public trusted commercial CA's PKIs:
+* **Certificate Issuance**: Defining list of accepted (Swiss) commercial CAs.
+* **Certificate Life-cycle Management**: Updating the identification credentials in the directory in accordance with the entity.
+
+--------------------------------
+
+### To be worked out
+
+
 
 ### User-based Security
 Authentication and authorization of users against portals are not part of Common API’s standardization focus. 
