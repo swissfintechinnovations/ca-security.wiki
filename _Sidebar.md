@@ -5,6 +5,7 @@
 - [Foundations and assumptions](https://github.com/swissfintechinnovations/ca-security/wiki/Foundations-and-assumptions)
 - [Basic API Security Principles](https://github.com/swissfintechinnovations/ca-security/wiki/Security-Principles)
 - [FAPI 2.0 Swiss Security Profile](https://github.com/swissfintechinnovations/ca-security/wiki/FAPI-2.0-Swiss-Security-Profile)
+  - [JWT Security Policy](https://github.com/swissfintechinnovations/ca-security/wiki/)
 - [Consent Management](https://github.com/swissfintechinnovations/ca-security/wiki/Consent-Management)
 - [Implementation example Multibanking](https://github.com/swissfintechinnovations/ca-security/wiki/Implementation-example-Multibanking)
 - [Strong Customer Authentication (SCA)](https://github.com/swissfintechinnovations/ca-security/wiki/Strong-Customer-Authentication-(SCA))
