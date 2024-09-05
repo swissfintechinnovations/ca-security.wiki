@@ -76,7 +76,18 @@ The Swiss FAPI 2.0 Security Profile is based on the following standards and tech
 * [x] check whether or not OIDC should be an optional part of the Swiss profile <br>&#8505; It should be included as optional &#9989;
 * [ ] check whether OAuth 2.0 Rich Authorization Requests (RAR) [[RFC9396](https://datatracker.ietf.org/doc/html/rfc9396)] is needed for SCA use cases, e.g., as a "container" for authorization details for CIBA requests <br>&#8505; it should also be allowed for the PAR preceding the authorization flow as an alternative to or as an addition to the standard OAuth2 request parameters (to be clarified).
 
-## Additional Requirements
+## Additional Components
+
+The Swiss Security profile supports the following features (depending on the requirements of the API):
+
+| Standard / technology                 | RFC | Implementation |
+|---------------------------|-------|-----------|
+| Grant Management for OAuth 2.0 | [Grant Management](https://twg.blink.azure.six-group.com/consent-3/swiss-fapi-20-security) | mandatory |
+| Rich Authorization Requests | [RFC9396](https://datatracker.ietf.org/doc/html/rfc9396) | optional, standardization by business API owner expected |
+| FAPI 2.0 Message Signing | [FAPI Message Signing](https://openid.net/specs/fapi-2_0-message-signing.html) | optional, standardization by SFTI or business API owner expected |
+| FAPI Client Initiated Backchannel Authentication Profile | [FAPI CIBA](https://openid.bitbucket.io/fapi/fapi-ciba.html) | optional |
+
+## Additional Security Requirements
 
 Additionally to the requirements based on the FAPI 2.0 Security Profile from OpenId the following requirements have to be met by Service Users and Service Providers as indicated:
 
