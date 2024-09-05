@@ -25,19 +25,3 @@ FAPI 2.0 requirements must be fulfilled across all security levels, with particu
 # Security Levels in the Swiss Profile
 
 [This section will be completed later with specific details on how different security levels are addressed in the Swiss Profile of FAPI 2.0]
-
-# FAPI 2.0 Implementation in Switzerland vs. Other Regions
-
-While FAPI 2.0 provides a global standard for financial-grade APIs, its implementation in Switzerland may differ from other countries or regions in several ways:
-
-1. **Regulatory landscape**: Switzerland's unique position as a global financial hub, combined with its non-EU member status, may influence how FAPI 2.0 is adopted and implemented, particularly in the context of TPP-FI interactions.
-
-2. **Privacy focus**: Given Switzerland's strong tradition of privacy protection, particularly in banking, the implementation of FAPI 2.0 may place additional emphasis on data protection measures for both FIs and TPPs.
-
-3. **Interoperability**: The Swiss financial market may require specific considerations for interoperability between existing banking systems and innovative fintech solutions.
-
-4. **Multilingual support**: As Switzerland has four national languages, API implementations may need to consider multilingual support more extensively than in some other countries, ensuring that TPPs can provide services in multiple languages.
-
-5. **Cryptocurrency and blockchain integration**: Switzerland's progressive stance on cryptocurrencies and blockchain technology might influence how FAPI 2.0 is implemented, potentially requiring additional considerations for these technologies in TPP services.
-
-By addressing these unique aspects, the Swiss implementation of FAPI 2.0 can ensure that it meets both global standards and local requirements, fostering a secure and efficient open banking ecosystem tailored to the needs of the Swiss financial market, its established institutions, and its innovative fintech sector.
