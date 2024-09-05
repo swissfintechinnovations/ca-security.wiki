@@ -1,7 +1,5 @@
 # Entities & Roles
 
-![](https://github.com/CommonAPI-Admin/ca-consent/blob/5df0f830a788254dbbf39a1a1d7d47805f4474cb/c01.jpg)
-
 ## Overview
 
 1. **Financial Institutions**: Banks, investment firms, and other entities that offer financial services and use APIs to interact with TPPs and other financial entities.
