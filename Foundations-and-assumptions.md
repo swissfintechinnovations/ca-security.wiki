@@ -44,7 +44,7 @@ The RA is crucial for validating and registering entities before they can partic
 
 TCAs may decide to use an internal CA. Alternatively they also may rely on one or more external CAs. 
 
-A CA Manages certificates needed for trusted, secure communication between FIs and TPPs. Responsibilities include:
+A CA manages certificates needed for trusted, secure communication between FIs and TPPs. Responsibilities include:
 
 CTA Using own PKI:
 * **Certificate Issuance**: Issue trustworthy certificates that 
