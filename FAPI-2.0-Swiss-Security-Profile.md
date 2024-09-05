@@ -76,8 +76,6 @@ The Swiss FAPI 2.0 Security Profile is based on the following standards and tech
 * [x] check whether or not OIDC should be an optional part of the Swiss profile <br>&#8505; It should be included as optional &#9989;
 * [ ] check whether OAuth 2.0 Rich Authorization Requests (RAR) [[RFC9396](https://datatracker.ietf.org/doc/html/rfc9396)] is needed for SCA use cases, e.g., as a "container" for authorization details for CIBA requests <br>&#8505; it should also be allowed for the PAR preceding the authorization flow as an alternative to or as an addition to the standard OAuth2 request parameters (to be clarified).
 
-
-
 ## Additional Requirements
 
 Additionally to the requirements based on the FAPI 2.0 Security Profile from OpenId the following requirements have to be met by Service Users and Service Providers as indicated:
@@ -101,7 +99,7 @@ In order to cover specific requirements and circumstances of the Swiss market, r
 
 Note1: Attacker A5 from the [Attacker Model](https://openid.net/specs/fapi-2_0-attacker-model-ID2.html#name-attackers-at-the-token-endp) (and consecutively attacker assumption A4 in the [Formal Security Analysis of the OpenID FAPI 2.0](https://eprint.iacr.org/2024/078.pdf)) is not feasible for hub-and-spoke ecosystems with a directory secure network layer.
 
-
+------------------------------------
 **NOTE**
 
 The following table summarizes topics that will be covered in the FAPI 2.0 Swiss Profile and some hints for the working group what topics have to be covered.
@@ -128,27 +126,6 @@ Resource Servers |   |  
   |   |  
 Cryptography and Secrets |   | Define RSA and Elliptic curve keys parameter, define access tokens parameter.
 
-## Security Policy
-[RFC7519 - JSON Web Token (JWT)](https://tools.ietf.org/html/rfc7519)
-
-**JWT Claims**
-Definition | Description | Existing examples | Proposal CH
--- | -- | -- | --
-"iss" | (Issuer) |   |  
-"sub" | (Subject) | UK: Non Identity Services Providers: Use the Intent/Consent ID for this field.Identity Services Providers: Value at the discretion of the providers. | CH:
-"aud" | (Audience) |   |  
-"exp" | (Expiration Time) | time according to RFC7519UK: The validity length will be at the discretion of the Banks provided that it does not impact the functionality of the APIs. | time according to RFC7519…
-"nbf" | (Not Before) |   |  
-"iat" | (Issued At) | time according to RFC7519
-"jti" | (JWT ID) |   |  
-
-**JOSE Header (JSON Object Signing and Encryption)**
-Definition | Description | Existing examples | Proposal CH
--- | -- | -- | --
-“alg” | Algorithmus used to sign and to encrypt | UK: This MUST be an algorithm that support asymmetric encryption. | MUST be an algorithm that support asymmetric encryption.
-“kid” |   | UK: This MUST match the certificate id of the certificate. The receiver SHOULD use this value to identify the certificate to be used for verifying the JWS. | MUST match the certificate id of the certificate.
-"cty" | Content Type |   |  
-"typ" | The media type of the JWT |   | JWT
 
 **Security Considerations**
 Definition | Description | Existing examples | Proposal CH
