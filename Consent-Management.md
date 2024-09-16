@@ -101,7 +101,7 @@ The registration process of each TPP and/or FI with the central registration aut
 
 # Implementation Notes 
 * The Grant Management specification defines a new endpoint called “**grant management endpoint**”, which enables a to query and revoke a grant. To access the endpoint, a pre-issued access token is necessary
-* The request parameter **grant_management_action** may control the way the authorization server shall handle the grant when processing an authorization request. A token response may contain a **grant_id **only when the preceding authorization request contains the **grant_management_action** parameter with value **create**, grant_management_action=create
+* The request parameter **grant_management_action** may control the way the authorization server shall handle the grant when processing an authorization request. A token response may contain a **grant_id** only when the preceding authorization request contains the **grant_management_action** parameter with value **create**, grant_management_action=create
 
 # Resources
 * [FAPI 2.0 Security Profile (Draft)](https://openid.bitbucket.io/fapi/fapi-2_0-security-profile.html)
