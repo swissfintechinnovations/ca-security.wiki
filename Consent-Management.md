@@ -96,7 +96,8 @@ This example illustrates the OAuth 2.0 Authorization Code Grant Flow with Pushed
 
 The registration process of each TPP and/or FI with the central registration authority is not part of this diagram.
 
-![image](https://github.com/user-attachments/assets/5cecb480-2d34-4811-95ea-5e8005d1d6fd)
+![image](https://github.com/user-attachments/assets/8818be0b-b4fe-41df-beaf-19dffec7dcad)
+
 
 # Implementation Notes 
 * The Grant Management specification defines a new endpoint called “**grant management endpoint**”, which enables a to query and revoke a grant. To access the endpoint, a pre-issued access token is necessary
