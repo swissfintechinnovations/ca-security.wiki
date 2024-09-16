@@ -52,11 +52,60 @@ This chapter describes the supported implementation patterns for accessing the A
 
 ## Direct implementation
 In the direct implementation pattern, the FI takes additionally the role of the Trusted Central Authority. As such, the FI and the TPP have a direct relationship and share specific key material and certificates with each other. Therefore, this pattern is useful for use cases between few involved parties (TPPs and FIs) or if the FI wants to manage API access on its own.
-- [ ] TODO: Example flow
+
+Following diagram gives a conceptually high-level authorization flow with regard to the interaction between a TPP and an FI in such a point-to-point approach. It outlines the authorization code flow with **grant_management_action=create**. Here, the TPP must provide always the identification information that has been agreed with and defined by the corresponding FI, e.g. client certificate for mTLS. 
+
+![image](https://github.com/user-attachments/assets/2fecfc17-a28b-49d3-9b16-a08ef20b49a8)
+
+First, the TPP must register with the FI, in order to receive, for example, a certificate which it can use to identify itself to the FI. 
+After having completed the registration process and obtained a certificate to prove his identity, the TPP must use this certificate as part of the OAuth 2.0 Authorization flow.
+
+Each TPP must complete the registration process for each FI where a customer wishes to access their bank details or make payments via the TPP as shown in following diagram.
+
+![image](https://github.com/user-attachments/assets/ed274abe-1c35-4667-a6e2-77a0715cea43)
 
 ## Central registration authority
 For large-scale use cases (many TTPs accessing many FIs), certificates should be managed and provided by a central registration authority (could also be an FI agreed upon) to avoid point-to-point direct relations and corresponding efforts in managing the key material.
-- [ ] TODO: Specifics regarding b.Link Consent Management 3.0 as an implementation for this pattern
+
+One example of this approach is the bLink Platform, which offers service users (TPPs) and service providers (FIs) a Public Key Infrastructure (PKI) to facilitate the secure electronic transfer of information in a Multibanking ecosystem.
+Here, the bLink platform acts as the “Competent Authority” responsible for the supervision, registering and authorization of financial service providers (FIs and TPPs).
+
+The bLink Consent Management 2.0 outlines how the consent management flow should be implemented using a central registration authority. See [Consent Management 2.0 Flow](https://docs.blink.six-group.com/api-reference/authentication/consent-management/consent-management-2).
+
+However, a disadvantage of this implementation is that it does not support ‘Grant Management for Auth 2.0’, so existing consents cannot be updated via the bLink APIs.
+
+Following diagrams show a high-level implementation architecture, and a high-level OAuth Authorization Flow, which uses the central registration authority and supports “Grant Management for OAuth 2.0”.
+
+![image](https://github.com/user-attachments/assets/ff1b4092-d2e4-4bb1-a390-d1795983eb38)
+
+Each TPP and FI must complete the registration process with the central registration authority once to participate in the multibanking ecosystem. The central registration authority issues, e.g. a client certificate for each participant, which must be used for identification to each financial institution so that customers can access their banking data or make payments via this participant.
+
+Following is the high-level overview of an authorization code flow with Pushed Authorization Requests (PAR) and grant_management_action=create. Here, the client sends a PAR directly to the authorization server, as required by the FAPI 2.0 Swiss Security Profile. In response, the authorization server sends a request URI value, request_uri, which must be used when calling the /authorize endpoint in order to initiate the actual OAuth 2.0 authorization code flow.
+
+PAR passes authorization requests on the back channel, which means:
+* The authorization server can trust where the request is coming from, and the requests have not been modified by an end user.
+* The request details have not been exposed at the browser bar or history and privacy is preserved at that point of the chain.
+
+![image](https://github.com/user-attachments/assets/929467ed-974c-4bec-9065-cdfa650c7bdc)
+
+# High Level Consent Management Flow 
+
+The following sequence diagram outlines a high-level consent management flow that support “Grant Management for OAuth 2.0” and where the registration authority is a central entity such as the bLink platform.
+
+This example illustrates the OAuth 2.0 Authorization Code Grant Flow with Pushed Authorization Requests (PAR) as defined by the FAPI 2.0 Swiss Security Profile for the use case “Create a fresh grant (**grant_management_action=create**).
+
+The registration process of each TPP and/or FI with the central registration authority is not part of this diagram.
+
+![image](https://github.com/user-attachments/assets/5cecb480-2d34-4811-95ea-5e8005d1d6fd)
+
+# Implementation Notes 
+* The Grant Management specification defines a new endpoint called “**grant management endpoint**”, which enables a to query and revoke a grant. To access the endpoint, a pre-issued access token is necessary
+* The request parameter **grant_management_action** may control the way the authorization server shall handle the grant when processing an authorization request. A token response may contain a **grant_id **only when the preceding authorization request contains the **grant_management_action** parameter with value **create**, grant_management_action=create
 
 # Resources
-- [ ] TODO: Links to RFCs and documentations
+* [FAPI 2.0 Security Profile (Draft)](https://openid.bitbucket.io/fapi/fapi-2_0-security-profile.html)
+* [The OAuth 2.0 Authorization Framework (RFC 6749)](https://datatracker.ietf.org/doc/html/rfc6749)
+* [Grant Management for OAuth 2.0](https://openid.net/specs/oauth-v2-grant-management.html)
+* [Grant Management for OAuth 2.0 by Takahiko Kawasaki](https://darutk.medium.com/grant-management-be9aeff3b394)
+* [Grant Management for OAuth 2.0 by Authete](https://www.authlete.com/developers/grant_management/)
+* [Authorization Code Flow with Pushed Authorization Requests (PAR)](https://auth0.com/docs/get-started/authentication-and-authorization-flow/authorization-code-flow/authorization-code-flow-with-par)
