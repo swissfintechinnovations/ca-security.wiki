@@ -93,11 +93,11 @@ The Swiss Security profile supports the following features (depending on the req
 
 Additionally to the requirements based on the FAPI 2.0 Security Profile from OpenId the following requirements have to be met by Service Users and Service Providers as indicated:
 
-|  Standard / technology | RFC | Implementation | 
-|----------------------- |-----|----------------|
-| HTTP Strict Transport Security (HSTS) | [RFC6797](https://datatracker.ietf.org/doc/html/rfc6797) | mandatory | 
-| Domain Name System Security Extensions (DNSSEC) | [RFC4033](https://datatracker.ietf.org/doc/html/rfc4033), [RFC4034](https://datatracker.ietf.org/doc/html/rfc4034), [RFC4035](https://datatracker.ietf.org/doc/html/rfc4035) | mandatory |
-| DNS Certification Authority Authorization (CAA) | [RFC8659](https://datatracker.ietf.org/doc/html/rfc8659) | mandatory |
+|  Standard / technology | RFC | Implementation | Rationale |
+|----------------------- |-----|----------------|-----------|
+| HTTP Strict Transport Security (HSTS) | [RFC6797](https://datatracker.ietf.org/doc/html/rfc6797) | mandatory | De-facto standard for websites |
+| Domain Name System Security Extensions (DNSSEC) | [RFC4033](https://datatracker.ietf.org/doc/html/rfc4033), [RFC4034](https://datatracker.ietf.org/doc/html/rfc4034), [RFC4035](https://datatracker.ietf.org/doc/html/rfc4035) | mandatory | Broad support by hosters | 
+| DNS Certification Authority Authorization (CAA) | [RFC8659](https://datatracker.ietf.org/doc/html/rfc8659) | mandatory | Simple measure to reduce the risk of token spoofing |
 
 ### Deviations from the OpenID Security profile
 
