@@ -10,4 +10,12 @@
 - [Implementation example Multibanking](https://github.com/swissfintechinnovations/ca-security/wiki/Implementation-example-Multibanking)
 - [Strong Customer Authentication (SCA)](https://github.com/swissfintechinnovations/ca-security/wiki/Strong-Customer-Authentication-(SCA))
 - [Glossary and terminology](https://github.com/swissfintechinnovations/ca-security/wiki/Glossary-and-Terminology)
+
+**Implementation Guidelines
+
+- [Style Guide Common API](https://github.com/swissfintechinnovations/.github/wiki/Style-Guide-Common-APIs)
+- [Naming Conventions](https://github.com/swissfintechinnovations/.github/wiki/Naming-Conventions)
+- [API Responses and HTTP Response Codes](https://github.com/swissfintechinnovations/.github/wiki/API-Responses-and-HTTP-Response-Codes)
+- [API Versioning](https://github.com/swissfintechinnovations/.github/wiki/API-Versioning)
+
 <br/>
