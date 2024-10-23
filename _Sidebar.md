@@ -11,6 +11,11 @@
 - [Strong Customer Authentication (SCA)](https://github.com/swissfintechinnovations/ca-security/wiki/Strong-Customer-Authentication-(SCA))
 - [Glossary and terminology](https://github.com/swissfintechinnovations/ca-security/wiki/Glossary-and-Terminology)
 
+**Version Management**
+
+- [Planning](https://github.com/swissfintechinnovations/ca-security/wiki/Planning)
+- [Roadmap](https://github.com/swissfintechinnovations/ca-security/wiki/Roadmap)
+
 **Implementation Guidelines**
 
 - [Style Guide Common API](https://github.com/swissfintechinnovations/.github/wiki/Style-Guide-Common-APIs)
