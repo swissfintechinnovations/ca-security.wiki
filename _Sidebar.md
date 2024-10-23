@@ -13,8 +13,8 @@
 
 **Version Management**
 
-- [Planning](https://github.com/swissfintechinnovations/ca-security/wiki/Planning)
-- [Roadmap](https://github.com/swissfintechinnovations/ca-security/wiki/Roadmap)
+- [Planning (under construction)](https://github.com/swissfintechinnovations/ca-security/wiki/Planning)
+- [Roadmap (under construction)](https://github.com/swissfintechinnovations/ca-security/wiki/Roadmap)
 
 **Implementation Guidelines**
 
