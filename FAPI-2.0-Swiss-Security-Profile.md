@@ -43,7 +43,10 @@ The DPoP mechanism has been designed to be used in scenarios where stronger mean
 
 # FAPI 2.0 Additional components
 
-## Grant Management --> 
+## Grant Management
+[Grant Management for OAuth 2.0](https://openid.net/specs/oauth-v2-grant-management.html) allows the Resource Owner to manage access permissions to their data on a specific Resource Server, which they have created using one or more consent flow
+
+The Resource Owner creates authorisations (implicitly in the consent flow) and can then delete, replace or update them as required in a standardised way. 
 
 ## Rich Authorization Requests (RAR) 
 OAuth 2.0 Rich Authorization Requests (RAR) [[RFC9396](https://www.rfc-editor.org/rfc/rfc9396.html)] is recommended when the `scope` parameter is not expressive enough to convey the authorization that a client wants to obtain, e.g. restricting the third-party application's access to only credit card transactions for a specific credit card (if several are available). This cannot be restricted with the OAuth 2.0 `scope` parameter.
@@ -52,13 +55,15 @@ The standard for Rich Authorization Requests (RAR) was developed based on this c
 
 In the context of FAPI 2.0 Swiss Profile the delivery method for RAR shall be PAR.
 
-&#8505; At the moment, there is no expressed urgent need to develop guidelines or specifications for the use of RAR. 
-
 See [RFC9396](https://datatracker.ietf.org/doc/html/rfc9396) for more details.
+
+&#8505; At the moment, there is no expressed urgent need to develop guidelines or specifications for the use of RAR. 
 
 ## FAPI Client Initiated Backchannel Authentication (CIBA)
 
 FAPI Client Initiated Backchannel Authentication is recommended when support is required for decoupled or cross device flows. The RAR parameter `authorization_details` can be used instead of, or in addition to the `scope` parameter.
+
+&#8505; At the moment, there is no expressed urgent need to develop guidelines or specifications for the use of CIBA. If so, it should be included in the context of Strong Customer Authentication. 
 
 
 # Swiss specific adaptions and extensions to the FAPI 2.0 security profile
@@ -112,13 +117,26 @@ In order to cover specific requirements and circumstances of the Swiss market, r
 
 Note1: Attacker A5 from the [Attacker Model](https://openid.net/specs/fapi-2_0-attacker-model-ID2.html#name-attackers-at-the-token-endp) (and consecutively attacker assumption A4 in the [Formal Security Analysis of the OpenID FAPI 2.0](https://eprint.iacr.org/2024/078.pdf)) is not feasible for hub-and-spoke ecosystems with a directory secure network layer.
 
+
+## Security Considerations
+Definition | Description | Existing examples | Proposal CH
+-- | -- | -- | --
+Trust Decisions |   |   |  
+Signing and Encryption Order |   |   |  
+Cryptography and Secrets | Define list of accepted CAs, define list of accepted TLS cipher suites and signature algorithms, define access token parameter |  |
+
+## Ressources
+History of FAPI: https://medium.com/@hidebike712/fapi2-explained-8602e52596e5
+
+
 ------------------------------------
-**NOTE**
+**<s>NOTE</s>**
 
-The following table summarizes topics that will be covered in the FAPI 2.0 Swiss Profile and some hints for the working group what topics have to be covered.
+<s>The following table summarizes topics that will be covered in the FAPI 2.0 Swiss Profile and some hints for the working group what topics have to be covered.</s>
 
 
-## Swiss specific implementation 
+## <s>Swiss specific implementation </s>
+<s>
 - [ ] TODO: Turn table below and further topics into the FAPI 2.0 Swiss Profile extension.
 
 Topic | Subtopic | Description
@@ -137,15 +155,6 @@ Authorization Servers |   |  
 Resource Servers |   |  
   | End Points | accept access tokens in the HTTP header as in Section 2.1 of OAuth 2.0 Bearer Token Usage (RFC6750)<br>not accept access tokens in the query parameters stated in Section 2.3 of OAuth 2.0 Bearer Token Usage (RFC6750)<br>verify the validity, integrity, expiration and revocation status of access tokens<br>verify that the `scope` (incl. `authorization_details`) of the access token authorizes the access to the resource it is representing<br>verify sender-constraining for access tokens<br>identify the associated entity to the access token<br>[ ] Open question: support which signing mechanisms?
   |   |  
-Cryptography and Secrets |   | Define RSA and Elliptic curve keys parameter, define access tokens parameter.
+</s>
 
-
-**Security Considerations**
-Definition | Description | Existing examples | Proposal CH
--- | -- | -- | --
-Trust Decisions |   |   |  
-Signing and Encryption Order |   |   |  
-
-# Ressources
-History of FAPI: https://medium.com/@hidebike712/fapi2-explained-8602e52596e5
 
