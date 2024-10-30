@@ -44,7 +44,7 @@ The DPoP mechanism has been designed to be used in scenarios where stronger mean
 # FAPI 2.0 Additional components
 
 ## Grant Management
-[Grant Management for OAuth 2.0](https://openid.net/specs/oauth-v2-grant-management.html) allows the Resource Owner to manage access permissions to their data on a specific Resource Server, which they have created using one or more consent flow
+[Grant Management for OAuth 2.0](https://openid.bitbucket.io/fapi/oauth-v2-grant-management.html) allows the Resource Owner to manage access permissions to their data on a specific Resource Server, which they have created using one or more consent flow
 
 The Resource Owner creates authorisations (implicitly in the consent flow) and can then delete, replace or update them as required in a standardised way. 
 
@@ -78,7 +78,7 @@ The Swiss FAPI 2.0 Security Profile is based on the following standards and tech
 | OAuth 2.0 Pushed Authorization Requests (PAR)	                                        | [RFC9126](https://datatracker.ietf.org/doc/html/rfc9126) | mandatory       |
 | OAuth 2.0 Authorization Server Metadata	                                            | [RFC8414](https://datatracker.ietf.org/doc/html/rfc8414) | mandatory       |
 | OAuth 2.0 Authorization Server Issuer Identification	                                | [RFC9207](https://datatracker.ietf.org/doc/html/rfc9207) | mandatory       |
-| OpenID Connect	                                                                    | [OIDC](http://openid.net/specs/openid-connect-core-1_0.html) | optional       |
+| OpenID Connect	                                                                    | [OIDC](https://openid.bitbucket.io/connect/openid-connect-core-1_0.html) | optional       |
 
 * [x] check whether or not OIDC should be an optional part of the Swiss profile <br>&#8505; It should be included as optional &#9989;
 * [ ] check whether OAuth 2.0 Rich Authorization Requests (RAR) [[RFC9396](https://datatracker.ietf.org/doc/html/rfc9396)] is needed for SCA use cases, e.g., as a "container" for authorization details for CIBA requests <br>&#8505; it should also be allowed for the PAR preceding the authorization flow as an alternative to or as an addition to the standard OAuth2 request parameters (to be clarified).
@@ -91,7 +91,7 @@ The Swiss Security profile supports the following features (depending on the req
 |---------------------------|-------|-----------|
 | Grant Management for OAuth 2.0 | [Grant Management](https://twg.blink.azure.six-group.com/consent-3/swiss-fapi-20-security) | mandatory |
 | Rich Authorization Requests | [RFC9396](https://datatracker.ietf.org/doc/html/rfc9396) | optional, standardization by business API owner expected |
-| FAPI 2.0 Message Signing | [FAPI Message Signing](https://openid.net/specs/fapi-2_0-message-signing.html) | optional, standardization by SFTI or business API owner expected |
+| FAPI 2.0 Message Signing | [FAPI Message Signing](https://openid.bitbucket.io/fapi/fapi-2_0-message-signing.html) | optional, standardization by SFTI or business API owner expected |
 | FAPI Client Initiated Backchannel Authentication Profile | [FAPI CIBA](https://openid.bitbucket.io/fapi/fapi-ciba.html) | optional |
 
 ## Additional Security Requirements
@@ -115,14 +115,14 @@ In order to cover specific requirements and circumstances of the Swiss market, r
 | Network Layer | 5.2.1 | DNSSEC and CAA **shall** both be implemented by Service Providers and Service Users |
 | Profile | 5.3.2 | Ecosystems with a hub-and-spoke architecture **may** distribute discovery metadata (such as the authorization endpoint) via a directory. The directory shall be maintained by (or under the supervision of) the Registration Authority of the ecosystem. The directory must meet the network security requirements for Authorization Servers stated in 5.2.1. and 5.2.2 including the deviations defined above. The token endpoint URL on the ecosystem's hub should be static (see Note1). |
 
-Note1: Attacker A5 from the [Attacker Model](https://openid.net/specs/fapi-2_0-attacker-model-ID2.html#name-attackers-at-the-token-endp) (and consecutively attacker assumption A4 in the [Formal Security Analysis of the OpenID FAPI 2.0](https://eprint.iacr.org/2024/078.pdf)) is not feasible for hub-and-spoke ecosystems with a directory secure network layer.
+Note1: Attacker A4 from the [Attacker Model](https://openid.bitbucket.io/fapi/fapi-2_0-attacker-model.html#name-attacker-at-the-token-endpo) (and consecutively attacker assumption A4 in the [Formal Security Analysis of the OpenID FAPI 2.0](https://eprint.iacr.org/2024/078.pdf)) is not feasible for hub-and-spoke ecosystems with a directory secure network layer.
 
 
 ## Security Considerations
 Definition | Description | Existing examples | Proposal CH
 -- | -- | -- | --
 Trust Decisions |   |   |  
-Signing and Encryption Order |   |   |  
+Signing and Encryption of requests/responses |  Requests and responses are digitally signed and/or encrypted.  | FAPI 2.0 Message Signing (draft) | Use [FAPI Message Signing Profile](https://openid.bitbucket.io/fapi/fapi-2_0-message-signing.html)
 Cryptography and Secrets | Define list of accepted CAs, define list of accepted TLS cipher suites and signature algorithms, define access token parameter |  |
 
 ## Ressources
