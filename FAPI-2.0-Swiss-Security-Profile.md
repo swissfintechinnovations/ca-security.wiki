@@ -115,8 +115,7 @@ In order to cover specific requirements and circumstances of the Swiss market, r
 | Network Layer | 5.2.1 | DNSSEC and CAA **shall** both be implemented by Service Providers and Service Users |
 | Profile | 5.3.2 | Ecosystems with a hub-and-spoke architecture **may** distribute discovery metadata (such as the authorization endpoint) via a directory. The directory shall be maintained by (or under the supervision of) the Registration Authority of the ecosystem. The directory must meet the network security requirements for Authorization Servers stated in 5.2.1. and 5.2.2 including the deviations defined above. The token endpoint URL on the ecosystem's hub should be static (see Note1). |
 
-Note1: Attacker A4 from the [Attacker Model](https://openid.bitbucket.io/fapi/fapi-2_0-attacker-model.html#name-attacker-at-the-token-endpo) (and consecutively attacker assumption A4 in the [Formal Security Analysis of the OpenID FAPI 2.0](https://eprint.iacr.org/2024/078.pdf)) is not feasible for hub-and-spoke ecosystems with a directory secure network layer.
-
+Note1: Attacker A4 from the [Attacker Model](https://openid.bitbucket.io/fapi/fapi-2_0-attacker-model.html#name-attacker-at-the-token-endpo) (and consecutively attacker assumption A4 in the [Formal Security Analysis of the OpenID FAPI 2.0](https://eprint.iacr.org/2024/078.pdf)) is not feasible for hub-and-spoke ecosystems where the server metadata is obtained from an authoritative source and via a protected channel.
 
 ## Security Considerations
 Definition | Description | Existing examples | Proposal CH
