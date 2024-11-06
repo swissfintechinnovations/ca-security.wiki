@@ -1,6 +1,6 @@
 # Introduction
 Financial-grade API (FAPI) is an API security profile based on the OAuth 2.0 framework suitable for protecting APIs in medium- and high-value scenarios. 
-FAPI 2.0 Security Profile, and the underlying specifications, leave a number of choices open to implementors, deployers and/or ecosystems. The FAPI 2.0 Security Profile explicitly states in Section (5.1.2 Profiling this document)[https://openid.bitbucket.io/fapi/fapi-2_0-security-profile.html#name-profiling-this-document] that specific profiles - such as this one - may be defined. Therefore, Common API specifies a Swiss security profile to reduce the number of choices, which may further improve security or facilitate implementation or interoperability.
+FAPI 2.0 Security Profile, and the underlying specifications, leave a number of choices open to implementors, deployers and/or ecosystems. The FAPI 2.0 Security Profile explicitly states in Section [5.1.2 Profiling this document](https://openid.bitbucket.io/fapi/fapi-2_0-security-profile.html#name-profiling-this-document) that specific profiles may be defined. On this basis, the Common API specifies a Swiss Security Profile with limited choices that may further enhance security or facilitate implementation or interoperability.
 
 This document concludes the specific implementation of FAPI 2.0 for Open Finance use cases in Switzerland.
 
@@ -120,7 +120,7 @@ Note1: Attacker A4 from the [Attacker Model](https://openid.bitbucket.io/fapi/fa
 ## Security Considerations
 Definition | Description | Existing examples | Proposal CH
 -- | -- | -- | --
-Trust Decisions |   |   |  
+Trust Decisions | MTLS ecosystems should provide the trust list of the certificate authorities.  | eIDAS Qualified Trust Service Providers list | Governing body of ecosystem defines trusted CAs 
 Signing and Encryption of requests/responses |  Requests and responses are digitally signed and/or encrypted.  | FAPI 2.0 Message Signing (draft) | Use [FAPI Message Signing Profile](https://openid.bitbucket.io/fapi/fapi-2_0-message-signing.html)
 Cryptography and Secrets | Define list of accepted CAs, define list of accepted TLS cipher suites and signature algorithms, define access token parameter |  |
 
