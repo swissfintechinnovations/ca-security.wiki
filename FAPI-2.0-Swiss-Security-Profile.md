@@ -89,7 +89,7 @@ The Swiss Security profile supports the following features (depending on the req
 
 | Standard / technology                 | RFC | Implementation |
 |---------------------------|-------|-----------|
-| Grant Management for OAuth 2.0 | [Grant Management](https://twg.blink.azure.six-group.com/consent-3/swiss-fapi-20-security) | mandatory |
+| Grant Management for OAuth 2.0 | [Grant Management](https://openid.bitbucket.io/fapi/oauth-v2-grant-management.html) | mandatory |
 | Rich Authorization Requests | [RFC9396](https://datatracker.ietf.org/doc/html/rfc9396) | optional, standardization by business API owner expected |
 | FAPI 2.0 Message Signing | [FAPI Message Signing](https://openid.bitbucket.io/fapi/fapi-2_0-message-signing.html) | optional, standardization by SFTI or business API owner expected |
 | FAPI Client Initiated Backchannel Authentication Profile | [FAPI CIBA](https://openid.bitbucket.io/fapi/fapi-ciba.html) | optional |
