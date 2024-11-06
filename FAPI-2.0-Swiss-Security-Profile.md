@@ -120,7 +120,7 @@ Note1: Attacker A4 from the [Attacker Model](https://openid.bitbucket.io/fapi/fa
 ## Security Considerations
 Definition | Description | Existing examples | Proposal CH
 -- | -- | -- | --
-Trust Decisions | MTLS ecosystems should provide the trust list of the certificate authorities.  | eIDAS Qualified Trust Service Providers list | Governing body of ecosystem defines trusted CAs 
+Trust Decisions | MTLS ecosystems should provide the trust list of the certificate authorities.  | eIDAS Qualified Trust Service Providers list | Governing bodies of ecosystems define trusted CAs 
 Signing and Encryption of requests/responses |  Requests and responses are digitally signed and/or encrypted.  | FAPI 2.0 Message Signing (draft) | Use [FAPI Message Signing Profile](https://openid.bitbucket.io/fapi/fapi-2_0-message-signing.html)
 Cryptography and Secrets | Define list of accepted CAs, define list of accepted TLS cipher suites and signature algorithms, define access token parameter |  |
 
