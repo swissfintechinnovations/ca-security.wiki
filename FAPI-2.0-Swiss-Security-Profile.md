@@ -28,27 +28,27 @@ The FI has to provide an authorization service with the following capabilities:
 * OAuth 2.0 Authorization Server Metadata [[RFC8414](https://datatracker.ietf.org/doc/html/rfc8414)]
 * OAuth 2.0 Authorization Server Issuer Identification [[RFC8414](https://datatracker.ietf.org/doc/html/rfc8414)]
 
-# FAPI 2.0 Core components
+## Core components
 In this section we give a short introduction to FAPI 2.0's core extensions and their purposes.
 
-## Pushed Authorization Requests (PAR)
+### Pushed Authorization Requests (PAR)
 Pushed Authorization Requests (PAR) improve the security of OAuth and OIDC flows by moving authorization parameters from the front-channel (redirect URL in the browser) to the back-channel (direct machine to machine https calls on the back-end).
 
 See [RFC9126](https://datatracker.ietf.org/doc/html/rfc9126) for more details.
 
-## Demonstrating Proof of Possession (DPoP)
+### Demonstrating Proof of Possession (DPoP)
 The Demonstration of Proof-of-Possession (DPoP) is a mechanism that supports sender constraint token. It gives you a way to tie an access token to the client who gets it. This means that the access token is no longer a bearer token, the client must provide a proof of possession in order to use the token.
 
 The DPoP mechanism has been designed to be used in scenarios where stronger means of proof of possession cannot be used. For example, when the client is not able to utilize mutual TLS, such as Single Page Applications that do not have a back-end. 
 
-# FAPI 2.0 Additional components
+## Additional components
 
-## Grant Management
+### Grant Management
 [Grant Management for OAuth 2.0](https://openid.bitbucket.io/fapi/oauth-v2-grant-management.html) allows the Resource Owner to manage access permissions to their data on a specific Resource Server, which they have created using one or more consent flow
 
 The Resource Owner creates authorisations (implicitly in the consent flow) and can then delete, replace or update them as required in a standardised way. 
 
-## Rich Authorization Requests (RAR) 
+### Rich Authorization Requests (RAR) 
 OAuth 2.0 Rich Authorization Requests (RAR) [[RFC9396](https://www.rfc-editor.org/rfc/rfc9396.html)] is recommended when the `scope` parameter is not expressive enough to convey the authorization that a client wants to obtain, e.g. restricting the third-party application's access to only credit card transactions for a specific credit card (if several are available). This cannot be restricted with the OAuth 2.0 `scope` parameter.
 
 The standard for Rich Authorization Requests (RAR) was developed based on this consideration. This defines an additional request parameter `authorization_details` by means of which extended information on authorization is transmitted and signed accordingly by the authorization server. The resource server can then use this information to perform a correspondingly fine-grained authorization.
@@ -59,15 +59,16 @@ See [RFC9396](https://datatracker.ietf.org/doc/html/rfc9396) for more details.
 
 &#8505; At the moment, there is no expressed urgent need to develop guidelines or specifications for the use of RAR. 
 
-## FAPI Client Initiated Backchannel Authentication (CIBA)
+### FAPI Client Initiated Backchannel Authentication (CIBA)
 
 FAPI Client Initiated Backchannel Authentication is recommended when support is required for decoupled or cross device flows. The RAR parameter `authorization_details` can be used instead of, or in addition to the `scope` parameter.
 
 &#8505; At the moment, there is no expressed urgent need to develop guidelines or specifications for the use of CIBA. If so, it should be included in the context of Strong Customer Authentication. 
 
 
-# Swiss specific adaptions and extensions to the FAPI 2.0 security profile
-The Swiss FAPI 2.0 Security Profile is based on the following standards and technologies:
+# FAPI 2.0 Swiss Security Profile
+## Core components
+The FAPI 2.0 Swiss Security Profile is based on the following standards and technologies:
 | Standard / technology                 | RFC | Implementation |
 |---------------------------|-------|-----------|
 | OAuth 2.0 Authorization Framework	                                                    | [RFC6749](https://datatracker.ietf.org/doc/html/rfc6749) | mandatory       |
@@ -83,9 +84,9 @@ The Swiss FAPI 2.0 Security Profile is based on the following standards and tech
 * [x] check whether or not OIDC should be an optional part of the Swiss profile <br>&#8505; It should be included as optional &#9989;
 * [ ] check whether OAuth 2.0 Rich Authorization Requests (RAR) [[RFC9396](https://datatracker.ietf.org/doc/html/rfc9396)] is needed for SCA use cases, e.g., as a "container" for authorization details for CIBA requests <br>&#8505; it should also be allowed for the PAR preceding the authorization flow as an alternative to or as an addition to the standard OAuth2 request parameters (to be clarified).
 
-## Additional Components
+## Additional components
 
-The Swiss Security profile supports the following features (depending on the requirements of the API):
+The Swiss Security Profile supports the following additional components (depending on the requirements of the API):
 
 | Standard / technology                 | RFC | Implementation |
 |---------------------------|-------|-----------|
@@ -104,7 +105,7 @@ Additionally to the requirements based on the FAPI 2.0 Security Profile from Ope
 | Domain Name System Security Extensions (DNSSEC) | [RFC4033](https://datatracker.ietf.org/doc/html/rfc4033), [RFC4034](https://datatracker.ietf.org/doc/html/rfc4034), [RFC4035](https://datatracker.ietf.org/doc/html/rfc4035) | mandatory | Broad support by hosters | 
 | DNS Certification Authority Authorization (CAA) | [RFC8659](https://datatracker.ietf.org/doc/html/rfc8659) | mandatory | Simple measure to reduce the risk of token spoofing |
 
-### Deviations from the OpenID Security profile
+## Deviations from the OpenID Security profile
 
 In order to cover specific requirements and circumstances of the Swiss market, requirements from the OpenId Security Profile are adapted or supplemented accordingly.
 
@@ -115,7 +116,7 @@ In order to cover specific requirements and circumstances of the Swiss market, r
 | Network Layer | 5.2.1 | DNSSEC and CAA **shall** both be implemented by Service Providers and Service Users |
 | Profile | 5.3.2 | Ecosystems with a hub-and-spoke architecture **may** distribute discovery metadata (such as the authorization endpoint) via a directory. The directory shall be maintained by (or under the supervision of) the Registration Authority of the ecosystem. The directory must meet the network security requirements for Authorization Servers stated in 5.2.1. and 5.2.2 including the deviations defined above. The token endpoint URL on the ecosystem's hub should be static (see Note1). |
 
-Note1: Attacker A4 from the [Attacker Model](https://openid.bitbucket.io/fapi/fapi-2_0-attacker-model.html#name-attacker-at-the-token-endpo) (and consecutively attacker assumption A4 in the [Formal Security Analysis of the OpenID FAPI 2.0](https://eprint.iacr.org/2024/078.pdf)) is not feasible for hub-and-spoke ecosystems where the server metadata is obtained from an authoritative source and via a protected channel.
+Note1: Attacker A4 from the [Attacker Model](https://openid.bitbucket.io/fapi/fapi-2_0-attacker-model.html#name-attacker-at-the-token-endpo) (and consecutively attacker assumption A4 in the [Formal Security Analysis of the OpenID FAPI 2.0](https://eprint.iacr.org/2024/078.pdf)) is not feasible for hub-and-spoke ecosystems where the server metadata is obtained from an authoritative source via a protected channel.
 
 ## Security Considerations
 Definition | Description | Existing examples | Proposal CH
