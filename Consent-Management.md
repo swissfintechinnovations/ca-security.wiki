@@ -32,7 +32,7 @@ Initial consent flow and transaction authorization flow with FAPI:
 1. The TPP manages the tokens for later API access to the FI. The established link between the TPP and the FI can be displayed in the TPP's portal.
 
 # Grant Management
-With the above described Consent Management, coarse-grained authorization for accessing the APIs is defined. However, fine-grained access control to specific functionalities and data cannot be defined. Neither is it possible to manage already given consent. Therefore, the OpenID Foundation's FAPI Working Group specified [Grant Management for OAuth 2.0](https://openid.net/specs/fapi-grant-management.html).
+With the above described Consent Management, coarse-grained authorization for accessing the APIs is defined. However, fine-grained access control to specific functionalities and data cannot be defined. Neither is it possible to manage already given consent. Therefore, the OpenID Foundation's FAPI Working Group specified [Grant Management for OAuth 2.0](https://openid.bitbucket.io/fapi/oauth-v2-grant-management.html).
 
 Grant Management allows to define fine-grained access control for TPPs and efficient management of existing grants.
 
