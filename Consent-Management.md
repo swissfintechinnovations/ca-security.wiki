@@ -24,7 +24,7 @@ Initial consent flow and transaction authorization flow with FAPI:
 
 1. Strong customer authentication on the portal of a TPP.
 1. The customer wants to connect his FI with the TPP and initiates the consent flow.
-1. The TPP authenticates itself to the FI (AS) via MTLS or DPoP and triggers a pushed authorization request (PAR).
+1. The TPP authenticates itself to the FI (AS) via [MTLS](https://github.com/swissfintechinnovations/ca-security/wiki/Glossary-and-Terminology#technologies-and-standards) or [DPoP](https://github.com/swissfintechinnovations/ca-security/wiki/Glossary-and-Terminology#api-access-and-security) and triggers a pushed authorization request (PAR).
 1. The customer follows the link from the TPP (PAR) and authenticates to the FI (AS) (front channel).
 1. The FI asks the customer if access shall be granted to the TPP.
 1. The customer confirms and the FI provides the customer with an authorization code (front channel).
