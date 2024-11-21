@@ -106,7 +106,7 @@ The registration process of each TPP and/or FI with the central registration aut
 # Resources
 * [FAPI 2.0 Security Profile (Draft)](https://openid.bitbucket.io/fapi/fapi-2_0-security-profile.html)
 * [The OAuth 2.0 Authorization Framework (RFC 6749)](https://datatracker.ietf.org/doc/html/rfc6749)
-* [Grant Management for OAuth 2.0](https://openid.net/specs/oauth-v2-grant-management.html)
+* [Grant Management for OAuth 2.0](https://openid.bitbucket.io/fapi/oauth-v2-grant-management.html)
 * [Grant Management for OAuth 2.0 by Takahiko Kawasaki](https://darutk.medium.com/grant-management-be9aeff3b394)
 * [Grant Management for OAuth 2.0 by Authete](https://www.authlete.com/developers/grant_management/)
 * [Authorization Code Flow with Pushed Authorization Requests (PAR)](https://auth0.com/docs/get-started/authentication-and-authorization-flow/authorization-code-flow/authorization-code-flow-with-par)
