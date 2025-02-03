@@ -119,6 +119,110 @@ The registration process of each TPP and/or FI with the central registration aut
 * The Grant Management specification defines a new endpoint called “**grant management endpoint**”, which enables a to query and revoke a grant. To access the endpoint, a pre-issued access token is necessary
 * The request parameter **grant_management_action** may control the way the authorization server shall handle the grant when processing an authorization request. A token response may contain a **grant_id** only when the preceding authorization request contains the **grant_management_action** parameter with value **create**, grant_management_action=create
 
+## Authorization Server Configuration
+**OAuth 2.0 and FAPI Requirements**
+
+* Implement OAuth 2.0 authorization code flow with PKCE
+* Use FAPI-compliant security profiles:
+  * Require private_key_jwt client authentication
+  * Enforce PAR (Pushed Authorization Requests)
+  * Implement JARM (JWT Secured Authorization Response Mode)
+  * Use signed request objects
+
+**Consent Endpoints**
+```
+POST /consent/create
+GET  /consent/{consentId}
+PUT  /consent/{consentId}
+GET  /consent/status/{consentId}
+POST /consent/revoke/{consentId} 
+```
+**Token Configuration**
+* JWT token for acces tokens
+* Include consent ID in tokens:
+```json
+{
+    "iss": "https://auth.bank.com",
+    "sub": "user-123",
+    "consent_id": "consent-456",
+    "scope": ["accounts", "payments"],
+    "exp": 1583167531
+}
+```
+## Consent Data Model
+**Required fields**
+```json
+{
+    "consent": {
+        "id": "UUID",
+        "status": "active|suspended|expired|revoked",
+        "creation_time": "ISO8601",
+        "expiration_time": "ISO8601",
+        "last_updated": "ISO8601",
+        "consent_type": "ongoing|one-time",
+        "purpose": "account_information|payment_initiation",
+        "permissions": ["balances", "transactions", "payments"],
+        "frequency_per_day": 4,
+        "valid_until": "ISO8601"
+    },
+    "client": {
+        "id": "client_id",
+        "name": "App Name",
+        "redirect_uris": ["https://..."],
+        "token_endpoint_auth_method": "private_key_jwt"
+    },
+    "user": {
+        "id": "user_id",
+        "accounts": ["account_id_1", "account_id_2"]
+    }
+}
+```
+## API Security Configuration
+**Endpoint Protection**
+* Use TLS 1.2 or higher
+* Implement mutual TLS (mTLS) for TPP connections
+* Configure allowed cipher suites according to FAPI:
+
+```
+TLS_ECDHE_ECDSA_WITH_AES_128_GCM_SHA256
+TLS_ECDHE_ECDSA_WITH_AES_256_GCM_SHA384
+TLS_ECDHE_RSA_WITH_AES_128_GCM_SHA256
+TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384
+```
+
+## Additional Implementation Notes
+The following are subject to FI specific processes that are not further elaborated in this guide:
+* Consent validation process
+* Consent storage
+* Monitoring
+
+# Implementation Patterns
+**Granular Permission Pattern**(for fine grained access control):
+```json
+{
+    "permissions": {
+        "accounts": {
+            "read": ["account-123", "account-456"],
+            "write": ["account-123"],
+            "limits": {
+                "account-123": {
+                    "max_amount": 1000,
+                    "daily_limit": 5000
+                }
+            }
+        },
+        "transactions": {
+            "read": {
+                "time_range": "3_months",
+                "types": ["credit", "debit"]
+            }
+        }
+    }
+}
+```
+
+
+
 # Resources
 * [FAPI 2.0 Security Profile (Draft)](https://openid.bitbucket.io/fapi/fapi-2_0-security-profile.html)
 * [The OAuth 2.0 Authorization Framework (RFC 6749)](https://datatracker.ietf.org/doc/html/rfc6749)
