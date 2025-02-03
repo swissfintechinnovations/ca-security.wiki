@@ -176,18 +176,18 @@ POST /consent/revoke/{consentId}
 Claim explanations and sources:
 
 1. Standard JWT Claims (RFC 7519):
-`iss`: Identifies the authorization server
-`sub`: Identifies the user
-`aud`: Identifies the intended recipient
-`exp`: Token expiration timestamp
-`iat`: Token issuance timestamp
-`jti`: Unique identifier for the JWT
+* `iss`: Identifies the authorization server
+* `sub`: Identifies the user
+* `aud`: Identifies the intended recipient
+* `exp`: Token expiration timestamp
+* `iat`: Token issuance timestamp
+* `jti`: Unique identifier for the JWT
 2. OAuth 2.0 Claims:
-`client_id`: From RFC 8693 (Token Exchange)
-`scope`: From RFC 6749 (OAuth 2.0 Core)
+* `client_id`: From RFC 8693 (Token Exchange)
+* `scope`: From RFC 6749 (OAuth 2.0 Core)
 3. FAPI-specific Claims:
-*`authorization_details`: From FAPI 2.0 Security Profile
-*Rich authorization data structure follows RFC 9396
+* `authorization_details`: From FAPI 2.0 Security Profile
+* Rich authorization data structure follows RFC 9396
 4. Custom Claims (not standardized):
 * `consent_id`: Organization-specific identifier
 * `sharing_duration_ends`: Consent-specific expiration
