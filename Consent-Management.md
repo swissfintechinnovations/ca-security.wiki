@@ -173,7 +173,7 @@ POST /consent/revoke/{consentId}
 }
 ```
 
-Claim explanations and normative references:
+**Claim explanations and normative references:**
 1. Standard JWT Claims:
 * All core claims (`iss`, `sub`, `aud`, `exp`, `iat`, `jti`) are defined in RFC 7519 Section 4.1
 2. OAuth 2.0 Claims:
@@ -207,34 +207,6 @@ Claim explanations and normative references:
 * `consent_id`: Organization-specific identifier
 * `sharing_duration_ends`: Consent-specific expiration
 
-## Consent Data Model
-**Required fields**
-```json
-{
-    "consent": {
-        "id": "UUID",
-        "status": "active|suspended|expired|revoked",
-        "creation_time": "ISO8601",
-        "expiration_time": "ISO8601",
-        "last_updated": "ISO8601",
-        "consent_type": "ongoing|one-time",
-        "purpose": "account_information|payment_initiation",
-        "permissions": ["balances", "transactions", "payments"],
-        "frequency_per_day": 4,
-        "valid_until": "ISO8601"
-    },
-    "client": {
-        "id": "client_id",
-        "name": "App Name",
-        "redirect_uris": ["https://..."],
-        "token_endpoint_auth_method": "private_key_jwt"
-    },
-    "user": {
-        "id": "user_id",
-        "accounts": ["account_id_1", "account_id_2"]
-    }
-}
-```
 ## API Security Configuration
 **Endpoint Protection**
 * Use TLS 1.2 or higher
@@ -249,10 +221,14 @@ TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384
 ```
 
 ## Additional Implementation Notes
-The following are subject to FI specific processes that are not further elaborated in this guide:
-* Consent validation process
-* Consent storage
-* Monitoring
+The following areas are subject to FI specific processes that are not further elaborated in this guide:
+* **Consent Data Model**: The consent data model must capture all user permissions, access rights, and temporal constraints in a structured format, typically storing them as JSON objects in your database. It should include consent status, validity period, permitted actions, affected accounts, and access frequency limits. The model must also maintain references to both the client application and end-user, along with comprehensive audit trails.
+ 
+* **Consent validation process**: Every API request must undergo consent validation by extracting the consent ID from the access token and verifying its status, scope, and temporal validity. The validation process must check if the requested operation is permitted within the consent's scope and whether any frequency or amount limits have been exceeded. Validation results should be cached briefly to improve performance while maintaining strict security.
+
+* **Consent storage**: Consent records must be stored in a highly available, encrypted database with strict access controls and audit logging enabled. The storage solution should support quick retrieval for validation checks while maintaining an immutable audit trail of all consent modifications. Consider using a separate time-series database for consent usage patterns and audit logs.
+
+* **Monitoring**: Implement real-time monitoring of consent-related events including creation, modification, usage, and revocation, with alerting for suspicious patterns. Track key metrics like consent usage patterns, revocation rates, and API response times to identify potential security issues or performance bottlenecks. Set up dashboards to visualize consent lifecycle events and configure alerts for anomalies like unusual access patterns or high revocation rates.
 
 # Implementation Patterns
 **Granular Permission Pattern**(for fine grained access control):
@@ -278,8 +254,6 @@ The following are subject to FI specific processes that are not further elaborat
     }
 }
 ```
-
-
 
 # Resources
 * [FAPI 2.0 Security Profile (Draft)](https://openid.bitbucket.io/fapi/fapi-2_0-security-profile.html)
