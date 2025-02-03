@@ -230,31 +230,6 @@ The following areas are subject to FI specific processes that are not further el
 
 * **Monitoring**: Implement real-time monitoring of consent-related events including creation, modification, usage, and revocation, with alerting for suspicious patterns. Track key metrics like consent usage patterns, revocation rates, and API response times to identify potential security issues or performance bottlenecks. Set up dashboards to visualize consent lifecycle events and configure alerts for anomalies like unusual access patterns or high revocation rates.
 
-# Implementation Patterns
-**Granular Permission Pattern**(for fine grained access control):
-```json
-{
-    "permissions": {
-        "accounts": {
-            "read": ["account-123", "account-456"],
-            "write": ["account-123"],
-            "limits": {
-                "account-123": {
-                    "max_amount": 1000,
-                    "daily_limit": 5000
-                }
-            }
-        },
-        "transactions": {
-            "read": {
-                "time_range": "3_months",
-                "types": ["credit", "debit"]
-            }
-        }
-    }
-}
-```
-
 # Resources
 * [FAPI 2.0 Security Profile (Draft)](https://openid.bitbucket.io/fapi/fapi-2_0-security-profile.html)
 * [The OAuth 2.0 Authorization Framework (RFC 6749)](https://datatracker.ietf.org/doc/html/rfc6749)
