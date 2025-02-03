@@ -142,7 +142,7 @@ POST /consent/revoke/{consentId}
 * Include consent ID in tokens:
 ```json
 {
-    // Core JWT claims (RFC 7519)
+    // Core JWT claims (All defined in RFC 7519)
     "iss": "https://auth.bank.com",           // Issuer - Required
     "sub": "user-123",                        // Subject identifier - Required
     "aud": "client-123",                      // Audience - Required
@@ -150,31 +150,46 @@ POST /consent/revoke/{consentId}
     "iat": 1583163931,                        // Issued at - Required
     "jti": "jwt-id-123",                      // JWT ID - Required
     
-    // OAuth 2.0 claims (RFC 8693, RFC 8707)
-    "client_id": "client-123",                // OAuth 2.0 client identifier - Required
-    "scope": "accounts payments",             // Space-separated scopes - Required
+    // OAuth 2.0 claims
+    "client_id": "client-123",                // OAuth 2.0 client identifier - RFC 6749
+    "scope": "accounts payments",             // Space-separated scopes - RFC 6749
     
-    // FAPI-specific claims (FAPI 2.0)
-    "authorization_details": {                 // Rich authorization data - Required for FAPI
+    // FAPI-specific claims (FAPI Security Profile 1.0 - Part 2)
+    "authorization_details": {                 // Rich authorization data - RFC 9396
         "type": "openbanking_intention",
         "locations": ["https://api.bank.com"],
         "actions": ["read", "write"],
         "datatypes": ["accounts", "payments"]
     },
     
-    // Consent-specific claims (Financial-grade API: Consent & Authorization Extension)
+    // Consent-specific claims (Organization-specific, not in RFCs)
     "consent_id": "consent-456",              // Custom claim for consent reference
     "sharing_duration_ends": 1583250331,      // Custom claim for consent expiration
     
-    // Security-related claims (RFC 8725)
-    "cnf": {                                  // Optional confirmation method
+    // Proof-of-Possession claims
+    "cnf": {                                  // Confirmation method - RFC 7800
         "x5t#S256": "client-cert-hash"        // Certificate thumbprint
     }
 }
 ```
 
-Claim explanations and sources:
+Claim explanations and normative references:
+1. Standard JWT Claims:
+* All core claims (`iss`, `sub`, `aud`, `exp`, `iat`, `jti`) are defined in RFC 7519 Section 4.1
+2. OAuth 2.0 Claims:
+* `client_id`: From RFC 6749 Section 2.2
+* `scope`: From RFC 6749 Section 3.3 (space-delimited format specified in Section 3.3)
+3. FAPI & Rich Authorization Claims:
+* `authorization_details`: Structure defined in RFC 9396 Section 2
+* Format and requirements specified in FAPI Security Profile 1.0 - Part 2
+4. Proof-of-Possession:
+* `cnf`: Defined in RFC 7800 Section 3.1
+* Certificate thumbprint format specified in RFC 7800 Section 3.2
+5. Custom Claims:
+* `consent_id` and `sharing_duration_ends` are organization-specific extensions
+* Must use collision-resistant names as per RFC 7519 Section 4.2
 
+**Claim explanations and sources:**
 1. Standard JWT Claims (RFC 7519):
 * `iss`: Identifies the authorization server
 * `sub`: Identifies the user
@@ -191,8 +206,6 @@ Claim explanations and sources:
 4. Custom Claims (not standardized):
 * `consent_id`: Organization-specific identifier
 * `sharing_duration_ends`: Consent-specific expiration
-
-
 
 ## Consent Data Model
 **Required fields**
