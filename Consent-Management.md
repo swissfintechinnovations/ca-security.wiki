@@ -138,17 +138,44 @@ GET  /consent/status/{consentId}
 POST /consent/revoke/{consentId} 
 ```
 **Token Configuration**
-* JWT token for acces tokens
+* JWT token for access tokens (FAPI-compliant access tokens must be JWTs (RFC 9068)) 
 * Include consent ID in tokens:
 ```json
 {
-    "iss": "https://auth.bank.com",
-    "sub": "user-123",
-    "consent_id": "consent-456",
-    "scope": ["accounts", "payments"],
-    "exp": 1583167531
+    // Core JWT claims (RFC 7519)
+    "iss": "https://auth.bank.com",           // Issuer - Required
+    "sub": "user-123",                        // Subject identifier - Required
+    "aud": "client-123",                      // Audience - Required
+    "exp": 1583167531,                        // Expiration time - Required
+    "iat": 1583163931,                        // Issued at - Required
+    "jti": "jwt-id-123",                      // JWT ID - Required
+    
+    // OAuth 2.0 claims (RFC 8693, RFC 8707)
+    "client_id": "client-123",                // OAuth 2.0 client identifier - Required
+    "scope": "accounts payments",             // Space-separated scopes - Required
+    
+    // FAPI-specific claims (FAPI 2.0)
+    "authorization_details": {                 // Rich authorization data - Required for FAPI
+        "type": "openbanking_intention",
+        "locations": ["https://api.bank.com"],
+        "actions": ["read", "write"],
+        "datatypes": ["accounts", "payments"]
+    },
+    
+    // Consent-specific claims (Financial-grade API: Consent & Authorization Extension)
+    "consent_id": "consent-456",              // Custom claim for consent reference
+    "sharing_duration_ends": 1583250331,      // Custom claim for consent expiration
+    
+    // Security-related claims (RFC 8725)
+    "cnf": {                                  // Optional confirmation method
+        "x5t#S256": "client-cert-hash"        // Certificate thumbprint
+    }
 }
 ```
+
+-------------------------------------------------------------
+
+
 ## Consent Data Model
 **Required fields**
 ```json
@@ -226,6 +253,7 @@ The following are subject to FI specific processes that are not further elaborat
 # Resources
 * [FAPI 2.0 Security Profile (Draft)](https://openid.bitbucket.io/fapi/fapi-2_0-security-profile.html)
 * [The OAuth 2.0 Authorization Framework (RFC 6749)](https://datatracker.ietf.org/doc/html/rfc6749)
+* [JSON Web Token (JWT) Profile for OAuth 2.0 Access Tokens](https://www.rfc-editor.org/rfc/rfc9068.html)
 * [Grant Management for OAuth 2.0](https://openid.bitbucket.io/fapi/oauth-v2-grant-management.html)
 * [Grant Management for OAuth 2.0 by Takahiko Kawasaki](https://darutk.medium.com/grant-management-be9aeff3b394)
 * [Grant Management for OAuth 2.0 by Authete](https://www.authlete.com/developers/grant_management/)
