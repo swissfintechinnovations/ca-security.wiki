@@ -1,15 +1,22 @@
 # Overview
+In today's open banking ecosystem, financial institutions face the critical challenge of sharing customer data with third-party providers while maintaining security, trust, and regulatory compliance. Consent management serves as the cornerstone of this data-sharing framework, enabling banks and financial institutions to:
+
+* Protect customer interests and maintain trust in an increasingly open financial ecosystem
+* Meet regulatory requirements for data privacy and customer protection
+* Enable innovation through secure third-party integration
+* Maintain control over data access while supporting customer choice
+* Mitigate risks associated with unauthorized data access
+
+The stakes are particularly high for financial institutions because:
+
+* They handle highly sensitive financial data that could lead to direct monetary loss if compromised
+* They operate in a heavily regulated environment where consent-related violations can result in significant penalties
+* Their reputation and customer trust depend on demonstrating strong data governance
+* They must balance security with the seamless customer experience expected in modern financial services
+
 Basically, consent management is the explicit expression of the customer's will that something may be carried out in their name. In a sense, consent is an authorization (in which the intentions and consequences are made explicitly clear to the customer). In OpenBanking, where TPPs are in place in addition to FIs, a basic consent is the question to which extent a TPP may access customer data at the FI: Who is allowed to access what (service / data) for how long? How to revoke a given consent?
 
 In sensitive use cases such as payment initiation, we can speak of an additional transaction consent for a one-time access, i.e., authorization in that the customer explicitly confirms the specific payment.
-
-The following figure gives a highlevel-overview of establishing the linking between a TPP and an FI as it is done in the EU and many other countries across the world.
-
-![image](https://github.com/user-attachments/assets/ae4c38b4-1e99-4b42-a3fc-362886489e64)
-
-Before a TPP can participate in the PSD2 ecosystem, it must be registered by a competent authority. After successful registration, it receives an eIDAS (Electronic Identification, Authentication and Trust Services) certificate that must be used for the interaction with FIs
-
-In contrast to the EU, Switzerland does not provide a central registration authority providing key material for secure encrypted communication between TPPs and FIs. Hence, commercial intermediaries or the FIs themselves must provide this role themselves. It is therefore crucial to clearly define corresponding standards that streamline the individual implementation.
 
 This page covers the implementation patterns with respective examples.
 
@@ -46,6 +53,15 @@ The Authorization Server (AS) will return a grant_id if it supports any of the g
 Here is an example response:
 
 ![image](https://github.com/user-attachments/assets/cb7201bb-f641-46e7-a8be-6cdee5baafb8)
+
+# Example: European Union
+The following figure gives a highlevel-overview of establishing the linking between a TPP and an FI as it is done in the EU and many other countries across the world.
+
+![image](https://github.com/user-attachments/assets/ae4c38b4-1e99-4b42-a3fc-362886489e64)
+
+Before a TPP can participate in the PSD2 ecosystem, it must be registered by a competent authority. After successful registration, it receives an eIDAS (Electronic Identification, Authentication and Trust Services) certificate that must be used for the interaction with FIs
+
+In contrast to the EU, Switzerland does not provide a central registration authority providing key material for secure encrypted communication between TPPs and FIs. Hence, commercial intermediaries or the FIs themselves must provide this role themselves. It is therefore crucial to clearly define corresponding standards that streamline the individual implementation.
 
 # Implementation patterns
 This chapter describes the supported implementation patterns for accessing the APIs. The implementation is based on the Common API [FAPI 2.0 Swiss Profile](https://github.com/swissfintechinnovations/ca-security/wiki/FAPI-2.0-Swiss-Profile).
