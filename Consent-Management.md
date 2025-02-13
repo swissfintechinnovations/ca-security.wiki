@@ -172,9 +172,6 @@ POST /consent/revoke/{consentId}
         }
     }
 
-    "consent_id": "consent-456",              // Custom claim for consent reference
-    "sharing_duration_ends": 1583250331,      // Custom claim for consent expiration
-    
     // Proof-of-Possession claims
     "cnf": {                                  // Confirmation method - RFC 7800
         "x5t#S256": "client-cert-hash"        // Certificate thumbprint
