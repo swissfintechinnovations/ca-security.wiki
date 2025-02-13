@@ -124,10 +124,10 @@ The registration process of each TPP and/or FI with the central registration aut
 
 * Implement OAuth 2.0 authorization code flow with PKCE
 * Use FAPI-compliant security profiles:
-  * Require private_key_jwt client authentication
+  * Require private_key_jwt and/or MTLS client authentication
   * Enforce PAR (Pushed Authorization Requests)
-  * Implement JARM (JWT Secured Authorization Response Mode)
-  * Use signed request objects
+  * ~~Implement JARM (JWT Secured Authorization Response Mode)~~  (Mischa: not required anymore in FAPI 2.0)
+  * Use signed request objects for DPOP (to prevent DPOP proof replay attacks)
 
 **Consent Endpoints**
 ```
