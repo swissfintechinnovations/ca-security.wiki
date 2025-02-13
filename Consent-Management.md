@@ -163,6 +163,15 @@ POST /consent/revoke/{consentId}
     },
     
     // Consent-specific claims (Organization-specific, not in RFCs)
+    "ca_consent_details": {
+        "consent_id": "consent-456",              // Custom claim for consent reference
+        "sharing_duration_ends": 1583250331,      // Custom claim for consent expiration
+
+        "ca_pension": {
+            "person_id": "c297cf5a-7cec-42bc-a3cd-49b7c0458117",  // Example of custom claim for CA Pension 
+        }
+    }
+
     "consent_id": "consent-456",              // Custom claim for consent reference
     "sharing_duration_ends": 1583250331,      // Custom claim for consent expiration
     
