@@ -2,6 +2,7 @@
 This is a test to see if MerMaid diagrams are displayed correctly.
 Start of diagram
 ```mermaid
+
 sequenceDiagram
   autonumber
 
@@ -14,16 +15,12 @@ sequenceDiagram
     participant CL as Client
   end
 
-  box SIX
-    participant BL as bLink
-  end
-
   box Service Provider
     participant RS as Resource-Server
     participant AS as Auth-Server
    end
 
-note over User, BL : Preparation
+note over User, CL : Preparation
 rect rgba(200, 150, 150, .15)
 User ->> UA: Login to Client
 
@@ -35,42 +32,26 @@ deactivate CL
 User ->> UA: Open provider<br>selection page
 UA ->> CL: Open provider<br>selection page
 activate CL
-CL ->> BL: Get list of<br>active providers
-activate BL
-BL -->> CL: Return list of<br>active providers
-deactivate BL
 CL -->> UA: Return provider<br>selection page showing<br>active providers
 deactivate CL
 
 User ->> UA: Select a provider<br>to connect to
 UA ->> CL: Select a provider<br>to connect to
 activate CL
-CL ->> BL: Get provider details
-activate BL
-BL -->>CL: Return provider details
-deactivate BL
 end
-
 
 note over CL, AS: Pushed Authorization<br>Request
 
 rect rgba(200, 200, 150, .2)
-CL ->> CL: Prepare pushed<br>authorization request<br>(PAR)
-CL ->> BL: Post PAR
-activate BL
-BL ->> AS: Post PAR
+CL ->> CL: Prepare pushed authorization request (PAR)
+CL ->> AS: Post PAR
 activate AS
-AS ->> AS: Authenticate bLink
-AS ->>+BL: Get client details
-BL -->>-AS: Return client details
-
+AS ->> AS: Authenticate Client
 AS ->> AS: Validate PAR
 AS ->> AS: Generate requestUri<br>and store PAR
-AS -->> BL: Return requestUri
-deactivate AS
 
-BL -->> CL: Return requestUri
-deactivate BL
+AS -->> CL: Return requestUri
+deactivate AS
 end
 
 
@@ -96,10 +77,6 @@ AS -->> UA: Redirect to consent page
 deactivate AS
 UA ->> RS: Open consent page
 activate RS
-RS ->> BL: Get Client details
-activate BL
-BL -->> RS: Return details of Client
-deactivate BL
 RS ->> AS: Get PAR using clientId<br>and requestUri values
 activate AS
 AS -->> RS: Return PAR
@@ -140,21 +117,17 @@ deactivate RS
 UA ->> CL: Redirect to Client
 activate CL
 CL ->> CL: Get PAR (using state param)<br>and prepare token request,<br>include codeVerifier from PAR
-CL ->> BL: Get tokens
-activate BL
-BL ->> AS: Get tokens
+CL ->> AS: Get tokens
 activate AS
+AS ->> AS: Authenticate Client
 AS ->> AS: Verify authCode, requestUri,<br>codeVerifier and clientId
 AS ->> AS: Generate refresh and<br>access tokens
-AS -->> BL: Return tokens
+AS -->> CL: Return tokens
 deactivate AS
-BL -->> CL: Return tokens
-deactivate BL
 CL ->> CL: Store tokens
 end
 CL -->> UA: Return status page<br>showing result/status<br>of consent flow
 deactivate CL
-
 ```
 End of diagram
 
