@@ -40,7 +40,8 @@ Initial consent flow and transaction authorization flow with FAPI:
 1. The FI asks the customer if access shall be granted to the TPP.
 1. The customer gives his consent and confirms it (remote consent management).
 1. The FI redirects the customer with an authorization code to the TPP (front channel).
-1. The TPP exchanges the authorization code to tokens (back channel) for later use. The token response contains the tokens (access and refresh), grant_id and the scopes granted by the customer.
+1. The TPP exchanges the authorization code to tokens (back channel) for later use. 
+1. The response from AS contains the tokens (access and refresh), grant_id and the scopes granted by the customer.
 1. The consent established between the TPP and the FI can be displayed in the TPP's portal.
 
 # Grant Management
@@ -50,7 +51,7 @@ Grant Management allows to define fine-grained access control for TPPs and effic
 
 Following diagram provides a high-level overview of an authorization flow with **grant_management_action=create** to request the return of a grant_id:
 
-![image](https://github.com/user-attachments/assets/c405cd44-1665-4f8b-9bf6-2816ed575feb)
+![image](images/Authorization Flow with grant_id - High Level Overview.jpg)
 
 To support this flow, the Grant Management Specification introduces the token response parameter grant_id. See [5.4. Token Response](https://openid.net/specs/fapi-grant-management.html#name-token-response).
 
@@ -59,14 +60,6 @@ Here is an example response:
 
 ![image](https://github.com/user-attachments/assets/cb7201bb-f641-46e7-a8be-6cdee5baafb8)
 
-# Example: European Union
-The following figure gives a highlevel-overview of establishing the linking between a TPP and an FI as it is done in the EU and many other countries across the world.
-
-![image](https://github.com/user-attachments/assets/ae4c38b4-1e99-4b42-a3fc-362886489e64)
-
-Before a TPP can participate in the PSD2 ecosystem, it must be registered by a competent authority. After successful registration, it receives an eIDAS (Electronic Identification, Authentication and Trust Services) certificate that must be used for the interaction with FIs
-
-In contrast to the EU, Switzerland does not provide a central registration authority providing key material for secure encrypted communication between TPPs and FIs. Hence, commercial intermediaries or the FIs themselves must provide this role themselves. It is therefore crucial to clearly define corresponding standards that streamline the individual implementation.
 
 # Implementation patterns
 This chapter describes the supported implementation patterns for accessing the APIs. The implementation is based on the Common API [FAPI 2.0 Swiss Profile](https://github.com/swissfintechinnovations/ca-security/wiki/FAPI-2.0-Swiss-Profile).
