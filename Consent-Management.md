@@ -117,7 +117,9 @@ This example illustrates the OAuth 2.0 Authorization Code Grant Flow with Pushed
 
 The registration process of each TPP and/or FI with the central registration authority is not part of this diagram.
 
-![image](https://github.com/user-attachments/assets/8818be0b-b4fe-41df-beaf-19dffec7dcad)
+[//]: ![image](https://github.com/user-attachments/assets/8818be0b-b4fe-41df-beaf-19dffec7dcad)
+
+![High Level Consent Management Flow](images/High_Level_Consent_Management_Flow_Sequence_Diagram.jpg)
 
 
 # Implementation Notes 
