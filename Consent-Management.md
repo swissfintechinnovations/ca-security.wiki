@@ -23,20 +23,25 @@ This page covers the implementation patterns with respective examples.
 # Detailed initial consent flow
 Using FAPI 2.0, the consent flow can be handled via the integral authorization code flow. This means that the customer agrees to a well-defined scope (intention, consequences) and confirms this via the strong customer authentication mechanisms. Important is that the FI and/or TPP explicitly express the scope of the consent.
 
-Initially, a pure OAuth 2.0 authorization code flow is used for the basic consent, i.e., the user allows the TPP to handle the user’s data at the FI within a specific scope (read, write, …). For the more fine-grained authorization of more critical transactions, e.g., payment initiation, FAPI’s concept of pushed authorization requests (PAR) is used to let the user directly authorize specific requests. 
+Initially, a pure OAuth 2.0 authorization code flow is used for the basic consent, i.e., the user allows the TPP to handle the user’s data at the FI within a specific scope (read, write, …). As specified in OAuth [[REFC6749](https://datatracker.ietf.org/doc/html/rfc6749)], authorization request parameters are typically sent as URI query parameters via redirection in the user agent. For complex authorization queries, the URL can become too large to be properly handled by some browsers. It can also slow down the request on slower connections (especially mobile networks). Additionally, the Authorization Server has no means of checking whether the request has been tampered with in a usual authorization request.
+
+The pushed authorization request (PAR) [[REFC1926](https://datatracker.ietf.org/doc/html/rfc9126)] provides a solution, which enables an OAuth client to push the payload of an authorization request directly to the authorization server. In this way, client applications can make authorization requests without exposing the details of the /authorize call to possible tracking, manipulation and tampering. In addition, PAR also allows much larger data sets to be used (as opposed to URI query parameters)
 
 Initial consent flow and transaction authorization flow with FAPI:
-
 ![](https://github.com/CommonAPI-Admin/ca-consent/blob/615fc559d7d97693e674e89a9b164b45a8c5fa12/Consent_Img02.jpg)
 
 1. Strong customer authentication on the portal of a TPP.
 1. The customer wants to connect his FI with the TPP and initiates the consent flow.
-1. The TPP authenticates itself to the FI (AS) via [MTLS](https://github.com/swissfintechinnovations/ca-security/wiki/Glossary-and-Terminology#technologies-and-standards) or [DPoP](https://github.com/swissfintechinnovations/ca-security/wiki/Glossary-and-Terminology#api-access-and-security) and triggers a pushed authorization request (PAR).
-1. The customer follows the link from the TPP (PAR) and authenticates to the FI (AS) (front channel).
+1. The TPP authenticates itself to the FI (AS) via [MTLS](https://github.com/swissfintechinnovations/ca-security/wiki/Glossary-and-Terminology#technologies-and-standards) (used certificate must be issued by an authorized registration authority) or [DPoP](https://github.com/swissfintechinnovations/ca-security/wiki/Glossary-and-Terminology#api-access-and-security)
+1. TPP triggers a pushed authorization request (PAR) to FI.
+1. The FI registers PAR and returns the redirect URI.
+1. The TPP redirects the customer to the URI from the PAR response.
+1. The customer is authenticated by the FI (AS) (front channel).
 1. The FI asks the customer if access shall be granted to the TPP.
-1. The customer confirms and the FI provides the customer with an authorization code (front channel).
-1. The customer is redirected to the TPP and provides the authorization code to the TPP, which in turn exchanges the authorization code to tokens (back channel) for later use.
-1. The TPP manages the tokens for later API access to the FI. The established link between the TPP and the FI can be displayed in the TPP's portal.
+1. The customer gives his consent and confirms it (remote consent management).
+1. The FI redirects the customer with an authorization code to the TPP (front channel).
+1. The TPP exchanges the authorization code to tokens (back channel) for later use. The token response contains the tokens (access and refresh), grant_id and the scopes granted by the customer.
+1. The consent established between the TPP and the FI can be displayed in the TPP's portal.
 
 # Grant Management
 With the above described Consent Management, coarse-grained authorization for accessing the APIs is defined. However, fine-grained access control to specific functionalities and data cannot be defined. Neither is it possible to manage already given consent. Therefore, the OpenID Foundation's FAPI Working Group specified [Grant Management for OAuth 2.0](https://openid.bitbucket.io/fapi/oauth-v2-grant-management.html).
