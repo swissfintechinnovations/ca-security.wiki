@@ -58,25 +58,36 @@ To support this flow, the Grant Management Specification introduces the token re
 The Authorization Server (AS) will return a grant_id if it supports any of the grant management actions create, query, revoke, update, replace.
 Here is an example response:
 
-![image](https://github.com/user-attachments/assets/cb7201bb-f641-46e7-a8be-6cdee5baafb8)
+![image](images/Oauth2_grant_management_token_response.png)
 
 
 # Implementation patterns
 This chapter describes the supported implementation patterns for accessing the APIs. The implementation is based on the Common API [FAPI 2.0 Swiss Profile](https://github.com/swissfintechinnovations/ca-security/wiki/FAPI-2.0-Swiss-Profile).
 
-## Direct implementation
-In the direct implementation pattern, the FI takes additionally the role of the Trusted Central Authority. As such, the FI and the TPP have a direct relationship and share specific key material and certificates with each other. Therefore, this pattern is useful for use cases between few involved parties (TPPs and FIs) or if the FI wants to manage API access on its own.
+## Distributed Registration Authorities
+In this implementation pattern, the FI takes additionally the role of the Trusted Central Authority. As such, the FI and the TPP have a direct relationship and share specific key material and certificates with each other. Therefore, this pattern is useful for use cases between few involved parties (TPPs and FIs) or if the FI wants to manage API access on its own.
 
-Following diagram gives a conceptually high-level authorization flow with regard to the interaction between a TPP and an FI in such a point-to-point approach. It outlines the authorization code flow with **grant_management_action=create**. Here, the TPP must provide always the identification information that has been agreed with and defined by the corresponding FI, e.g. client certificate for mTLS. 
+Following diagram gives a conceptually high-level authorization flow with regard to the interaction between a TPP and an FI in such a point-to-point approach. It outlines the authorization code flow with **grant_management_action=create**. Here, the TPP must provide always the identification information that has been agreed with and defined by the corresponding FI, e.g. client certificate for mTLS.
+ 
 
-![image](https://github.com/user-attachments/assets/2fecfc17-a28b-49d3-9b16-a08ef20b49a8)
+![image](images/Distributed_Registration_authorities_conceptual_oauth_flow.jpg)
 
 First, the TPP must register with the FI, in order to receive, for example, a certificate which it can use to identify itself to the FI. 
 After having completed the registration process and obtained a certificate to prove his identity, the TPP must use this certificate as part of the OAuth 2.0 Authorization flow.
 
 Each TPP must complete the registration process for each FI where a customer wishes to access their bank details or make payments via the TPP as shown in following diagram.
 
-![image](https://github.com/user-attachments/assets/ed274abe-1c35-4667-a6e2-77a0715cea43)
+![image](images/Distributed_Registration_authorities_high_level_overview.jpg)
+
+This implementation pattern is characterized by the following advantages and disadvantages:
+ 
+* The TPP needs to manage many credentials, one for each FI.
+* The TPP needs to go through many registration processes.
+* The FI needs to manage many credentials, one for each FI (for FI to FI connections).
+* The FI needs to have an organization for managing the lifecycle of FI credentials.
+- The FI needs to operate a PKI infrastructure
+- The FI can easily manage trust (it only requires to trust its own PKI).
+ 
 
 ## Central registration authority
 For large-scale use cases (many TTPs accessing many FIs), certificates should be managed and provided by a central registration authority (could also be an FI agreed upon) to avoid point-to-point direct relations and corresponding efforts in managing the key material.
@@ -90,7 +101,7 @@ However, a disadvantage of this implementation is that it does not support ‘Gr
 
 Following diagrams show a high-level implementation architecture, and a high-level OAuth Authorization Flow, which uses the central registration authority and supports “Grant Management for OAuth 2.0”.
 
-![image](https://github.com/user-attachments/assets/ff1b4092-d2e4-4bb1-a390-d1795983eb38)
+![image](images/Centralized_registration_authority_high_level_overview.jpg)
 
 Each TPP and FI must complete the registration process with the central registration authority once to participate in the multibanking ecosystem. The central registration authority issues, e.g. a client certificate for each participant, which must be used for identification to each financial institution so that customers can access their banking data or make payments via this participant.
 
@@ -100,7 +111,7 @@ PAR passes authorization requests on the back channel, which means:
 * The authorization server can trust where the request is coming from, and the requests have not been modified by an end user.
 * The request details have not been exposed at the browser bar or history and privacy is preserved at that point of the chain.
 
-![image](https://github.com/user-attachments/assets/929467ed-974c-4bec-9065-cdfa650c7bdc)
+![image](images/Centralized_registration_authority_high_level_oauth_flow.jpg)
 
 # High Level Consent Management Flow 
 
@@ -130,17 +141,20 @@ The registration process of each TPP and/or FI with the central registration aut
   * Use signed request objects for DPOP (to prevent DPOP proof replay attacks)
 
 **Consent Endpoints**
-```
-POST /consent/create
-GET  /consent/{consentId}
-PUT  /consent/{consentId}
-GET  /consent/status/{consentId}
-POST /consent/revoke/{consentId} 
-```
+
+* POST /consent/create
+* GET  /consent/{consentId}
+* PUT  /consent/{consentId}
+* GET  /consent/status/{consentId}
+* POST /consent/revoke/{consentId} 
+
+
 **Token Configuration**
 * JWT token for access tokens (FAPI-compliant access tokens must be JWTs (RFC 9068)) 
 * Include consent ID in tokens:
-```json
+
+
+``` json
 {
     // Core JWT claims (All defined in RFC 7519)
     "iss": "https://auth.bank.com",           // Issuer - Required
@@ -179,39 +193,58 @@ POST /consent/revoke/{consentId}
 }
 ```
 
+
 **Claim explanations and normative references:**
-1. Standard JWT Claims:
-* All core claims (`iss`, `sub`, `aud`, `exp`, `iat`, `jti`) are defined in RFC 7519 Section 4.1
-2. OAuth 2.0 Claims:
-* `client_id`: From RFC 6749 Section 2.2
-* `scope`: From RFC 6749 Section 3.3 (space-delimited format specified in Section 3.3)
-3. FAPI & Rich Authorization Claims:
-* `authorization_details`: Structure defined in RFC 9396 Section 2
-* Format and requirements specified in FAPI Security Profile 1.0 - Part 2
-4. Proof-of-Possession:
-* `cnf`: Defined in RFC 7800 Section 3.1
-* Certificate thumbprint format specified in RFC 7800 Section 3.2
-5. Custom Claims:
-* `consent_id` and `sharing_duration_ends` are organization-specific extensions
-* Must use collision-resistant names as per RFC 7519 Section 4.2
+- Standard JWT Claims:<br>
+
+>  All core claims (`iss`, `sub`, `aud`, `exp`, `iat`, `jti`) are defined in RFC 7519 Section 4.1
+
+- OAuth 2.0 Claims:
+
+> `client_id`: From RFC 6749 Section 2.2 <br>
+> `scope`: From RFC 6749 Section 3.3 (space-delimited format specified in Section 3.3)
+
+
+- FAPI & Rich Authorization Claims:
+
+> `authorization_details`: Structure defined in RFC 9396 Section 2<br>
+> Format and requirements specified in FAPI Security Profile 1.0 - Part 2
+
+- Proof-of-Possession:
+
+> `cnf`: Defined in RFC 7800 Section 3.1<br>
+> Certificate thumbprint format specified in RFC 7800 Section 3.2
+
+- Custom Claims:
+
+> `consent_id` and `sharing_duration_ends` are organization-specific extensions
+> Must use collision-resistant names as per RFC 7519 Section 4.2
 
 **Claim explanations and sources:**
-1. Standard JWT Claims (RFC 7519):
-* `iss`: Identifies the authorization server
-* `sub`: Identifies the user
-* `aud`: Identifies the intended recipient
-* `exp`: Token expiration timestamp
-* `iat`: Token issuance timestamp
-* `jti`: Unique identifier for the JWT
-2. OAuth 2.0 Claims:
-* `client_id`: From RFC 8693 (Token Exchange)
-* `scope`: From RFC 6749 (OAuth 2.0 Core)
-3. FAPI-specific Claims:
-* `authorization_details`: From FAPI 2.0 Security Profile
-* Rich authorization data structure follows RFC 9396
-4. Custom Claims (not standardized):
-* `consent_id`: Organization-specific identifier
-* `sharing_duration_ends`: Consent-specific expiration
+- Standard JWT Claims (RFC 7519):
+
+> `iss`: Identifies the authorization server<br>
+> `sub`: Identifies the user<br>
+> `aud`: Identifies the intended recipient<br>
+> `exp`: Token expiration timestamp<br>
+> `iat`: Token issuance timestamp<br>
+> `jti`: Unique identifier for the JWT<br>
+
+- OAuth 2.0 Claims:
+
+> `client_id`: From RFC 8693 (Token Exchange)<br>
+> `scope`: From RFC 6749 (OAuth 2.0 Core)<br>
+
+- FAPI-specific Claims:
+
+> `authorization_details`: From FAPI 2.0 Security Profile<br>
+> Rich authorization data structure follows RFC 9396<br>
+
+- Custom Claims (not standardized):
+
+> `consent_id`: Organization-specific identifier<br>
+> `sharing_duration_ends`: Consent-specific expiration<br>
+
 
 ## API Security Configuration
 **Endpoint Protection**
