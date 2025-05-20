@@ -51,7 +51,7 @@ Grant Management allows to define fine-grained access control for TPPs and effic
 
 Following diagram provides a high-level overview of an authorization flow with **grant_management_action=create** to request the return of a grant_id:
 
-![image](images/Authorization Flow with grant_id - High Level Overview.jpg)
+![image](images/Authorization_flow_with_grant_id_High_Level_Overview.jpg)
 
 To support this flow, the Grant Management Specification introduces the token response parameter grant_id. See [5.4. Token Response](https://openid.net/specs/fapi-grant-management.html#name-token-response).
 
