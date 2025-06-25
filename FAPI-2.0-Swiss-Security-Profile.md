@@ -12,7 +12,7 @@ These keywords are not used as dictionary terms such that any occurrence of them
 ## Normative References
 - FAPI 2.0 Security Profile - draft, [<https://openid.bitbucket.io/fapi/fapi-2_0-security-profile.html>](https://openid.bitbucket.io/fapi/fapi-2_0-security-profile.html)
 
-# FAPI 2.0 requirements
+# OpenID FAPI 2.0 requirements
 With FAPI the OpenID Foundation standardizes secure access use cases between the 3 parties:
 * FI (OAuth terminology: Resource Server)
 * FI's customer (OAuth terminology: Resource Owner)
@@ -41,30 +41,6 @@ The Demonstration of Proof-of-Possession (DPoP) is a mechanism that supports sen
 
 The DPoP mechanism has been designed to be used in scenarios where stronger means of proof of possession cannot be used. For example, when the client is not able to utilize mutual TLS, such as Single Page Applications that do not have a back-end. 
 
-## Additional components
-
-### Grant Management
-[Grant Management for OAuth 2.0](https://openid.bitbucket.io/fapi/oauth-v2-grant-management.html) allows the Resource Owner to manage access permissions to their data on a specific Resource Server, which they have created using one or more consent flow
-
-The Resource Owner creates authorisations (implicitly in the consent flow) and can then delete, replace or update them as required in a standardised way. 
-
-### Rich Authorization Requests (RAR) 
-OAuth 2.0 Rich Authorization Requests (RAR) [[RFC9396](https://www.rfc-editor.org/rfc/rfc9396.html)] is recommended when the `scope` parameter is not expressive enough to convey the authorization that a client wants to obtain, e.g. restricting the third-party application's access to only credit card transactions for a specific credit card (if several are available). This cannot be restricted with the OAuth 2.0 `scope` parameter.
-
-The standard for Rich Authorization Requests (RAR) was developed based on this consideration. This defines an additional request parameter `authorization_details` by means of which extended information on authorization is transmitted and signed accordingly by the authorization server. The resource server can then use this information to perform a correspondingly fine-grained authorization.
-
-In the context of FAPI 2.0 Swiss Profile the delivery method for RAR shall be PAR.
-
-See [RFC9396](https://datatracker.ietf.org/doc/html/rfc9396) for more details.
-
-&#8505; At the moment, there is no expressed urgent need to develop guidelines or specifications for the use of RAR. 
-
-### FAPI Client Initiated Backchannel Authentication (CIBA)
-
-FAPI Client Initiated Backchannel Authentication is recommended when support is required for decoupled or cross device flows. The RAR parameter `authorization_details` can be used instead of, or in addition to the `scope` parameter.
-
-&#8505; At the moment, there is no expressed urgent need to develop guidelines or specifications for the use of CIBA. If so, it should be included in the context of Strong Customer Authentication. 
-
 
 # FAPI 2.0 Swiss Security Profile
 ## Core components
@@ -75,25 +51,13 @@ The FAPI 2.0 Swiss Security Profile is based on the following standards and tech
 | OAuth 2.0 Bearer Token	                                                            | [RFC6750](https://datatracker.ietf.org/doc/html/rfc6750) | mandatory       |
 | Proof Key for Code Exchange by OAuth Public Clients (PKCE)                            | [RFC7636](https://datatracker.ietf.org/doc/html/rfc7636) | mandatory       |
 | OAuth 2.0 Mutual-TLS Client Authentication and Certificate-Bound Access Tokens (MTLS) | [RFC8705](https://datatracker.ietf.org/doc/html/rfc8705) | mandatory for SaaS clients   |
-| OAuth 2.0 Demonstrating Proof of Possession (DPoP)                                    | [RFC9449](https://datatracker.ietf.org/doc/html/rfc9449) | mandatory for Offline TPPs, consumer devices, and other devices where the use of client certificates (for mTLS) is not a feasible option <br>&#8505; TO BE CHECKED: some of the above mentioned client types are public clients, e.g., Single Page Applications (SPA). FAPI 2.0 excludes public clients: How to cope with this fact? |
+| OAuth 2.0 Demonstrating Proof of Possession (DPoP)                                    | [RFC9449](https://datatracker.ietf.org/doc/html/rfc9449) | mandatory for Offline TPPs, consumer devices, and other devices where the use of client certificates (for mTLS) is not a feasible option               |
 | OAuth 2.0 Pushed Authorization Requests (PAR)	                                        | [RFC9126](https://datatracker.ietf.org/doc/html/rfc9126) | mandatory       |
 | OAuth 2.0 Authorization Server Metadata	                                            | [RFC8414](https://datatracker.ietf.org/doc/html/rfc8414) | mandatory       |
 | OAuth 2.0 Authorization Server Issuer Identification	                                | [RFC9207](https://datatracker.ietf.org/doc/html/rfc9207) | mandatory       |
 | OpenID Connect	                                                                    | [OIDC](https://openid.bitbucket.io/connect/openid-connect-core-1_0.html) | optional       |
 
-* [x] check whether or not OIDC should be an optional part of the Swiss profile <br>&#8505; It should be included as optional &#9989;
-* [ ] check whether OAuth 2.0 Rich Authorization Requests (RAR) [[RFC9396](https://datatracker.ietf.org/doc/html/rfc9396)] is needed for SCA use cases, e.g., as a "container" for authorization details for CIBA requests <br>&#8505; it should also be allowed for the PAR preceding the authorization flow as an alternative to or as an addition to the standard OAuth2 request parameters (to be clarified).
 
-## Additional components
-
-The Swiss Security Profile supports the following additional components (depending on the requirements of the API):
-
-| Standard / technology                 | RFC | Implementation |
-|---------------------------|-------|-----------|
-| Grant Management for OAuth 2.0 | [Grant Management](https://openid.bitbucket.io/fapi/oauth-v2-grant-management.html) | mandatory |
-| Rich Authorization Requests | [RFC9396](https://datatracker.ietf.org/doc/html/rfc9396) | optional, standardization by business API owner expected |
-| FAPI 2.0 Message Signing | [FAPI Message Signing](https://openid.bitbucket.io/fapi/fapi-2_0-message-signing.html) | optional, standardization by SFTI or business API owner expected |
-| FAPI Client Initiated Backchannel Authentication Profile | [FAPI CIBA](https://openid.bitbucket.io/fapi/fapi-ciba.html) | optional |
 
 ## Additional Security Requirements
 
@@ -119,11 +83,10 @@ In order to cover specific requirements and circumstances of the Swiss market, r
 Note1: Attacker A4 from the [Attacker Model](https://openid.bitbucket.io/fapi/fapi-2_0-attacker-model.html#name-attacker-at-the-token-endpo) (and consecutively attacker assumption A4 in the [Formal Security Analysis of the OpenID FAPI 2.0](https://eprint.iacr.org/2024/078.pdf)) is not feasible for hub-and-spoke ecosystems where the server metadata is obtained from an authoritative source via a protected channel.
 
 ## Security Considerations
-Definition | Description | Existing examples | Proposal CH
+Definition | Description | Existing examples | Swiss Security Profile
 -- | -- | -- | --
-Trust Decisions | MTLS ecosystems should provide the trust list of the certificate authorities.  | eIDAS Qualified Trust Service Providers list | Governing bodies of ecosystems define trusted CAs 
-Signing and Encryption of requests/responses |  Requests and responses are digitally signed and/or encrypted.  | FAPI 2.0 Message Signing (draft) | Use [FAPI Message Signing Profile](https://openid.bitbucket.io/fapi/fapi-2_0-message-signing.html)
-Cryptography and Secrets | Define list of accepted CAs, define list of accepted TLS cipher suites and signature algorithms, define access token parameter |  |
+Trust Decisions | MTLS ecosystems should provide the trust list of the certificate authorities.  | eIDAS Qualified Trust Service Providers list | Governing bodies of ecosystems define trusted CAs. 
+Cryptography and Secrets |  Define list of accepted CAs, define list of accepted TLS cipher suites and signature algorithms, define access token parameter | n/a | Based on [BCP 195](https://www.rfc-editor.org/info/bcp195), the governing bodies of ecosystems define a list of accepted cipher suites, signature algorithms, key lengths. They may also define the required access token parameters.  
 
 ## Ressources
 History of FAPI: https://medium.com/@hidebike712/fapi2-explained-8602e52596e5
