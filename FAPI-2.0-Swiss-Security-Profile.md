@@ -10,7 +10,7 @@ The keywords "shall", "shall not", "should", "should not", "may", and "can" in t
 These keywords are not used as dictionary terms such that any occurrence of them shall be interpreted as keywords and are not to be interpreted with their natural language meanings.
 
 ## Normative References
-- FAPI 2.0 Security Profile - draft, [<https://openid.bitbucket.io/fapi/fapi-2_0-security-profile.html>](https://openid.bitbucket.io/fapi/fapi-2_0-security-profile.html)
+- FAPI 2.0 Security Profile, [<https://openid.bitbucket.io/fapi/fapi-security-profile-2_0.html>](https://openid.bitbucket.io/fapi/fapi-security-profile-2_0.html)
 
 # OpenID FAPI 2.0 requirements
 With FAPI the OpenID Foundation standardizes secure access use cases between the 3 parties:
