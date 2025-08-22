@@ -1,8 +1,7 @@
-#*WORK IN PROGRESS*
+# Consent Flow Diagram bLink Consent 3.0
+This page shows the Consent 3.0 flow diagram as defined and agreed of the bLink Technical Working Group.
 
-# Consent Flow Diagram
-This is a test to see if MerMaid diagrams are displayed correctly.
-Start of diagram
+It is here for information only.
 ```mermaid
 
 sequenceDiagram
