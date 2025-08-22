@@ -1,5 +1,5 @@
 # Consent Flow Diagram bLink Consent 3.0
-This page shows the Consent 3.0 flow diagram as defined and agreed of the bLink Technical Working Group.
+This page shows the Consent 3.0 flow diagram as defined and agreed on the bLink Technical Working Group.
 
 It is here for information only.
 ```mermaid
