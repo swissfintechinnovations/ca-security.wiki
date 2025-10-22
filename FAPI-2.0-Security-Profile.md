@@ -1,6 +1,7 @@
 # Introduction
 Financial-grade API (FAPI) is an API security profile based on the OAuth 2.0 framework suitable for protecting APIs in medium- and high-value scenarios. 
 FAPI 2.0 Security Profile, and the underlying specifications, leave a number of choices open to implementors, deployers and/or ecosystems. This document provides recommendations and guidelines for these options to increase security, facilitate implementation and ensure interoperability.
+
 The creation of a Swiss Security Profile was deliberately not pursued, as there are no fundamental differences and the added value would be minimal.
 
 ## Notational Conventions
