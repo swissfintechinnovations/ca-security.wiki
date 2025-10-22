@@ -1,8 +1,6 @@
 # Introduction
 Financial-grade API (FAPI) is an API security profile based on the OAuth 2.0 framework suitable for protecting APIs in medium- and high-value scenarios. 
-FAPI 2.0 Security Profile, and the underlying specifications, leave a number of choices open to implementors, deployers and/or ecosystems. The FAPI 2.0 Security Profile explicitly states in Section [5.1.2 Profiling this document](https://openid.bitbucket.io/fapi/fapi-2_0-security-profile.html#name-profiling-this-document) that specific profiles may be defined. On this basis, the Common API specifies a Swiss Security Profile with limited choices that may further enhance security or facilitate implementation or interoperability.
-
-This document concludes the specific implementation of FAPI 2.0 for Open Finance use cases in Switzerland.
+FAPI 2.0 Security Profile, and the underlying specifications, leave a number of choices open to implementors, deployers and/or ecosystems. This document provides recommendations and guidelines for these options to increase security, facilitate implementation and ensure interoperability.
 
 ## Notational Conventions
 The keywords "shall", "shall not", "should", "should not", "may", and "can" in this document are to be interpreted as described in ISO Directive Part 2 [ISO/IEC Directives, Part 2 - Principles and rules for the structure and drafting of ISO and IEC documents](https://www.iso.org/sites/directives/current/part2/index.xhtml). 
@@ -42,32 +40,32 @@ The Demonstration of Proof-of-Possession (DPoP) is a mechanism that supports sen
 The DPoP mechanism has been designed to be used in scenarios where stronger means of proof of possession cannot be used. For example, when the client is not able to utilize mutual TLS, such as Single Page Applications that do not have a back-end. 
 
 
-# FAPI 2.0 Swiss Security Profile
+# SFTI recommendations
 ## Core components
-The FAPI 2.0 Swiss Security Profile is based on the following standards and technologies:
+The FAPI 2.0 Security Profile is based on the following standards and technologies:
 | Standard / technology                 | RFC | Implementation |
 |---------------------------|-------|-----------|
 | OAuth 2.0 Authorization Framework	                                                    | [RFC6749](https://datatracker.ietf.org/doc/html/rfc6749) | mandatory       |
 | OAuth 2.0 Bearer Token	                                                            | [RFC6750](https://datatracker.ietf.org/doc/html/rfc6750) | mandatory       |
 | Proof Key for Code Exchange by OAuth Public Clients (PKCE)                            | [RFC7636](https://datatracker.ietf.org/doc/html/rfc7636) | mandatory       |
-| OAuth 2.0 Mutual-TLS Client Authentication and Certificate-Bound Access Tokens (MTLS) | [RFC8705](https://datatracker.ietf.org/doc/html/rfc8705) | mandatory for SaaS clients   |
-| OAuth 2.0 Demonstrating Proof of Possession (DPoP)                                    | [RFC9449](https://datatracker.ietf.org/doc/html/rfc9449) | mandatory for Offline TPPs, consumer devices, and other devices where the use of client certificates (for mTLS) is not a feasible option               |
+| OAuth 2.0 Mutual-TLS Client Authentication and Certificate-Bound Access Tokens (MTLS) <sup><i>1)</i></sup> | [RFC8705](https://datatracker.ietf.org/doc/html/rfc8705) | recommended for SaaS clients   |
+| OAuth 2.0 Demonstrating Proof of Possession (DPoP) <sup><i>1)</i></sup>                                    | [RFC9449](https://datatracker.ietf.org/doc/html/rfc9449) | recommended for consumer devices, and other devices where the use of client certificates (for MTLS) is not a feasible option         |
 | OAuth 2.0 Pushed Authorization Requests (PAR)	                                        | [RFC9126](https://datatracker.ietf.org/doc/html/rfc9126) | mandatory       |
 | OAuth 2.0 Authorization Server Metadata	                                            | [RFC8414](https://datatracker.ietf.org/doc/html/rfc8414) | mandatory       |
 | OAuth 2.0 Authorization Server Issuer Identification	                                | [RFC9207](https://datatracker.ietf.org/doc/html/rfc9207) | mandatory       |
 | OpenID Connect	                                                                    | [OIDC](https://openid.bitbucket.io/connect/openid-connect-core-1_0.html) | optional       |
 
+<i>1) either MTLS or DPoP have to be implemented</i>
 
+## Additional Security Recommendations
 
-## Additional Security Requirements
+In addition to the recommendation in the FAPI 2.0 Security Profile, Common API **strongly** recommends implementing the following:
 
-Additionally to the requirements based on the FAPI 2.0 Security Profile from OpenId the following requirements have to be met by Service Users and Service Providers as indicated:
-
-|  Standard / technology | RFC | Implementation | Rationale |
-|----------------------- |-----|----------------|-----------|
-| HTTP Strict Transport Security (HSTS) | [RFC6797](https://datatracker.ietf.org/doc/html/rfc6797) | mandatory | De-facto standard for websites |
-| Domain Name System Security Extensions (DNSSEC) | [RFC4033](https://datatracker.ietf.org/doc/html/rfc4033), [RFC4034](https://datatracker.ietf.org/doc/html/rfc4034), [RFC4035](https://datatracker.ietf.org/doc/html/rfc4035) | mandatory | Broad support by hosters | 
-| DNS Certification Authority Authorization (CAA) | [RFC8659](https://datatracker.ietf.org/doc/html/rfc8659) | mandatory | Simple measure to reduce the risk of certificate spoofing |
+|  Standard / technology | RFC | Rationale |
+|----------------------- |-----|-----------|
+| HTTP Strict Transport Security (HSTS) | [RFC6797](https://datatracker.ietf.org/doc/html/rfc6797) | De-facto standard for websites |
+| Domain Name System Security Extensions (DNSSEC) | [RFC4033](https://datatracker.ietf.org/doc/html/rfc4033), [RFC4034](https://datatracker.ietf.org/doc/html/rfc4034), [RFC4035](https://datatracker.ietf.org/doc/html/rfc4035) | Broad support by hosters | 
+| DNS Certification Authority Authorization (CAA) | [RFC8659](https://datatracker.ietf.org/doc/html/rfc8659) | Simple measure to reduce the risk of certificate spoofing |
 
 ## Deviations from the OpenID Security profile
 
@@ -77,7 +75,7 @@ In order to cover specific requirements and circumstances of the Swiss market, r
 
 | Section | Item | Change |
 |----|---|------|
-| Network Layer | 5.2.1 | DNSSEC and CAA **shall** both be implemented by Service Providers and Service Users |
+| Network Layer | 5.2.1 | DNSSEC and CAA **should** both be implemented by Service Providers and Service Users |
 | Profile | 5.3.2 | Ecosystems with a hub-and-spoke architecture **may** distribute discovery metadata (such as the authorization endpoint) via a directory. The directory shall be maintained by (or under the supervision of) the Registration Authority of the ecosystem. The directory must meet the network security requirements for Authorization Servers stated in 5.2.1. and 5.2.2 including the Network Layer deviations defined above. The token endpoint URL on the ecosystem's hub should be static (see Note1 below). |
 
 Note1: Attacker A4 from the [Attacker Model](https://openid.bitbucket.io/fapi/fapi-2_0-attacker-model.html#name-attacker-at-the-token-endpo) (and consecutively attacker assumption A4 in the [Formal Security Analysis of the OpenID FAPI 2.0](https://eprint.iacr.org/2024/078.pdf)) is not feasible for hub-and-spoke ecosystems where the server metadata is obtained from an authoritative source via a protected channel.
