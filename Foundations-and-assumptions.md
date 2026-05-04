@@ -2,9 +2,9 @@
 
 ## Overview
 
-1. **Financial Institutions**: Banks, investment firms, and other entities that offer financial services and use APIs to interact with TPPs and other financial entities.
+1. **Service Providers**: Financial Institutions, Banks, investment firms, and other entities that offer financial services and use APIs to interact with TPPs and other financial entities.
 
-2. **Third-Party Providers (TPPs)**: Entities that consume APIs provided by financial institutions to offer innovative services like payment initiation, account aggregation, and financial planning.
+2. **Service Users**: Entities that consume APIs provided by Service Providers to offer innovative services like payment initiation, account aggregation, and financial planning.
 
 3. **Consumers**: End-users who benefit from the services provided by financial institutions and TPPs through APIs.
 
