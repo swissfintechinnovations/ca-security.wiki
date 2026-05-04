@@ -4,9 +4,14 @@
 ***
 
 # Introduction
-The Common API specifications focus on the respective business logic. In order for TPPs and FIs to implement these APIs in a standardized way, the secure implementation must be standardized too. Therefore, this repo describes all superior topics regarding security with focus on access control, which includes:
+
+This is the official SFTI repository for the Common API Security & Consent Management.
+The ca-security working group is responsible for the underlying security aspects of the Common API specifications. While the individual Common API specifications focus on their respective business logic, the work of the ca-security group enables Service Users and Service Providers to implement these business APIs in a secure and standardized way.
+
+This repository therefore covers overarching security topics, with a particular focus on access control. Including the following topics:
 * Consent Management
 * Strong Customer Authentication (SCA)
+
 
 <img width="1056" alt="321859308-5dff5dc6-b2f4-41a9-8e66-a229542f03f7" src="https://github.com/swissfintechinnovations/ca-security/assets/49768081/a060ebf4-f250-4fea-b9c3-5bb9877249c8">
 
