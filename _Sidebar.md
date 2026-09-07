@@ -11,8 +11,8 @@
 - [Glossary and terminology](https://github.com/swissfintechinnovations/ca-security/wiki/Glossary-and-Terminology)
 
 **Consent 3.0 (draft)**
-- [bLink Consent Management 3.0 blueprint (external)](https://docs.blink.six-group.com/api-reference/authentication/blueprints/consent-management-3/)
-- [bLink Consent 3.0 API Specification (external)](https://docs.blink.six-group.com/api-reference/authentication/blueprints/consent-management-3/api-specification)
+- [Consent Management 3.0 blueprint (external)](https://docs.blink.six-group.com/api-reference/authentication/blueprints/consent-management-3/)
+- [Consent 3.0 API Specification (external)](https://docs.blink.six-group.com/api-reference/authentication/blueprints/consent-management-3/api-specification)
 
 
 **Version Management**
